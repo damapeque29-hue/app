@@ -51,8 +51,9 @@ async function boot() {
     $('#grid').innerHTML = ''; $('#loadErr').hidden = false; return;
   }
   const cur = S.settings.currency || 'MXN';
-  const nf = new Intl.NumberFormat('es-MX', { style: 'currency', currency: cur, minimumFractionDigits: 0, maximumFractionDigits: 2 });
-  fmt = n => nf.format(n);
+  const whole = new Intl.NumberFormat('es-MX', { style: 'currency', currency: cur, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const cents = new Intl.NumberFormat('es-MX', { style: 'currency', currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  fmt = n => (Math.round(n * 100) % 100 ? cents : whole).format(n);
   cart.items = cart.items.filter(i => product(i.id));
   persist();
   applySettings(); renderGrid(); renderCart();
