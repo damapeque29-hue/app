@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini Antojos · Llaveros artesanales</title>
+<meta name="description" content="Llaveros artesanales de antojitos mexicanos en miniatura: conchas, molcajetes y más, modelados a mano. Pide en línea.">
+<meta name="theme-color" content="#D3136C">
+<meta property="og:title" content="Mini Antojos · Llaveros artesanales">
+<meta property="og:description" content="Antojitos mexicanos en miniatura, hechos a mano para tus llaves.">
+<meta property="og:image" content="/fotos/concha-rosa.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="/icon.svg" alt=""><span data-bind="storeName">Mini Antojos</span></a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#catalogo">Llaveros</a><a href="#especiales">Pedidos especiales</a><a href="#rastrear">Rastrear pedido</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="installBtn" type="button" hidden>Instalar app</button>
+      <button class="icon-btn" id="cartBtn" type="button" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 10.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="promo" id="promo" hidden><div class="wrap" id="promoText"></div></div>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Hechos a mano en arcilla</span>
+        <h1>Antojitos mexicanos <em>para tus llaves.</em></h1>
+        <p class="lead" data-bind="tagline">Antojitos mexicanos en miniatura, modelados a mano para tus llaves.</p>
+        <div class="cta-row">
+          <a class="btn btn-main" href="#catalogo">Ver llaveros</a>
+          <a class="btn btn-ghost" href="#especiales">Pedir uno especial</a>
+        </div>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Pieza única</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Pedido en 2 minutos</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Pagas al confirmar</span>
+        </div>
+      </div>
+      <div class="hero-pics" id="heroPics" aria-hidden="true">
+        <figure><img src="/fotos/concha-vainilla.webp" alt=""></figure>
+        <figure><img src="/fotos/concha-rosa.webp" alt=""></figure>
+        <figure><img src="/fotos/molcajete.webp" alt=""></figure>
+        <div class="sticker">¡Recién horneadas!</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="catalogo">
+    <div class="wrap">
+      <div class="head"><h2>Los llaveros</h2><p>Cada pieza se modela a mano, así que puede variar un poquito de la foto. Toca una foto para verla en grande.</p></div>
+      <div class="grid" id="grid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+      <p class="err" id="loadErr" hidden>No pudimos cargar el catálogo. Revisa tu conexión y recarga la página.</p>
+    </div>
+  </section>
+
+  <section class="block" id="especiales" style="padding-top:0">
+    <div class="wrap">
+      <div class="special">
+        <div>
+          <h2>¿Se te antoja otro?</h2>
+          <p class="sub">Hacemos tu pan o antojito favorito en miniatura, del color que quieras. Elige una idea o escribe la tuya. Lo agregamos a tu pedido y te decimos el precio por WhatsApp.</p>
+          <div class="ideas" id="ideas"></div>
+        </div>
+        <div class="stack">
+          <div class="field">
+            <label class="lbl" for="sText">¿Qué llavero quieres?</label>
+            <textarea id="sText" maxlength="500" placeholder="Ej: una concha de chocolate y una dona rosa"></textarea>
+          </div>
+          <button class="btn btn-main" id="sAdd" type="button">Agregar al pedido</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>Cómo comprar</h2></div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Elige tus llaveros</h3><p>Agrégalos al carrito o pide uno especial.</p></div>
+        <div class="step"><div class="n">2</div><h3>Haz tu pedido</h3><p>Escribe tus datos y elige entrega y forma de pago.</p></div>
+        <div class="step"><div class="n">3</div><h3>Confirmamos</h3><p>Te escribimos por WhatsApp con tu folio y los datos de pago.</p></div>
+        <div class="step"><div class="n">4</div><h3>Recibe</h3><p>Sigue tu pedido aquí mismo con tu folio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="rastrear" style="padding-top:0">
+    <div class="wrap">
+      <div class="track">
+        <div>
+          <h2>Rastrea tu pedido</h2>
+          <p class="sub" style="color:var(--muted);margin-top:10px">Escribe el folio que te dimos al hacer tu pedido y los últimos 4 dígitos de tu teléfono.</p>
+        </div>
+        <form id="trackForm" novalidate>
+          <div class="field"><label class="lbl" for="tFolio">Folio</label><input type="text" id="tFolio" placeholder="MA-XXXXXX" autocapitalize="characters" required></div>
+          <div class="field"><label class="lbl" for="tPhone">Últimos 4 dígitos</label><input type="tel" id="tPhone" inputmode="numeric" maxlength="4" placeholder="6389" required></div>
+          <button class="btn btn-main" type="submit">Buscar</button>
+          <div class="result" id="trackResult" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="preguntas" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>Preguntas frecuentes</h2></div>
+      <div class="faq">
+        <details><summary>¿De qué están hechos?</summary><p>De arcilla polimérica modelada a mano, con barniz brillante y argolla metálica.</p></details>
+        <details><summary>¿Cuánto tardan?</summary><p>Los llaveros del catálogo se entregan en 1 a 3 días. Los pedidos especiales tardan de 4 a 7 días.</p></details>
+        <details><summary>¿Cómo pago?</summary><p>Por transferencia o en efectivo al entregar. Después de hacer tu pedido te mandamos los datos por WhatsApp. En pedidos especiales pedimos 50% de anticipo.</p></details>
+        <details><summary>¿Hacen envíos?</summary><p>Sí. El costo depende de tu ciudad y te lo confirmamos por WhatsApp antes de cobrar.</p></details>
+        <details><summary>¿Hacen pedidos para eventos?</summary><p>Sí, hacemos recuerdos para fiestas, bodas, XV años, baby showers y empresas. Escríbenos con la cantidad y la fecha.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="/icon.svg" alt="" width="26" height="26"><span data-bind="storeName">Mini Antojos</span></div>
+      <p>Llaveros artesanales hechos a mano en México.</p>
+    </div>
+    <div id="contactLinks" style="display:grid;gap:4px"></div>
+  </div>
+</footer>
+
+<a class="btn btn-main float" href="#" id="floatBtn" hidden>Ver carrito · <span id="floatTotal"></span></a>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h2 id="drawerTitle">Tu carrito</h2>
+      <div class="steps-mini" id="stepsMini"><span data-s="cart">Carrito</span>›<span data-s="checkout">Datos</span>›<span data-s="done">Listo</span></div>
+    </div>
+    <button class="icon-btn" id="closeDrawer" type="button" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<dialog class="pv" id="pv">
+  <button class="icon-btn pv-close" type="button" id="pvClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="pv-in" id="pvIn"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
