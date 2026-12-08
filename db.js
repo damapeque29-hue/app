@@ -45,12 +45,13 @@ async function pgStore(url, defaults, seed) {
     CREATE TABLE IF NOT EXISTS images (id TEXT PRIMARY KEY, mime TEXT NOT NULL, data BYTEA NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now());
     ALTER TABLE products ADD COLUMN IF NOT EXISTS video TEXT NOT NULL DEFAULT '';
+    CREATE TABLE IF NOT EXISTS migrations (key TEXT PRIMARY KEY, ran_at TIMESTAMPTZ NOT NULL DEFAULT now());
   `);
   const { rows: [{ n }] } = await pool.query('SELECT count(*)::int AS n FROM products');
   if (n === 0) {
     for (const p of seed) {
-      await pool.query('INSERT INTO products (name, description, price, image, stock, active, sort) VALUES ($1,$2,$3,$4,$5,$6,$7)',
-        [p.name, p.description, p.price, p.image, p.stock, p.active, p.sort]);
+      await pool.query('INSERT INTO products (name, description, price, image, stock, active, sort, video) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
+        [p.name, p.description, p.price, p.image, p.stock, p.active, p.sort, p.video || '']);
     }
   }
 
@@ -69,6 +70,11 @@ async function pgStore(url, defaults, seed) {
 
   return {
     kind: 'postgres',
+    // Corre un ajuste de datos una sola vez (aunque el servidor se reinicie).
+    async runOnce(key, fn) {
+      const { rowCount } = await pool.query('INSERT INTO migrations (key) VALUES ($1) ON CONFLICT DO NOTHING', [key]);
+      if (rowCount) await fn();
+    },
     async getSettings() {
       const { rows } = await pool.query("SELECT value FROM settings WHERE key = 'store'");
       return { ...defaults, ...(rows[0] ? rows[0].value : {}) };
@@ -146,6 +152,11 @@ function jsonStore(defaults, seed) {
   const clone = o => JSON.parse(JSON.stringify(o));
   return {
     kind: 'json',
+    async runOnce(key, fn) {
+      db.migrations = db.migrations || [];
+      if (db.migrations.includes(key)) return;
+      db.migrations.push(key); save(); await fn();
+    },
     async getSettings() { return { ...defaults, ...db.settings }; },
     async saveSettings(s) { db.settings = s; save(); return this.getSettings(); },
     async listProducts(all) {

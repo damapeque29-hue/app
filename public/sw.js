@@ -1,5 +1,5 @@
 // Permite abrir la tienda sin conexión y cargar más rápido. No guarda pedidos ni el panel.
-const VERSION = 'ma-v7';
+const VERSION = 'ma-v8';
 const SHELL = ['/', '/styles.css', '/app.js', '/icon.svg', '/manifest.webmanifest',
   '/fotos/concha-rosa.webp', '/fotos/concha-vainilla.webp', '/fotos/molcajete.webp'];
 
@@ -12,7 +12,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin') || url.pathname.startsWith('/vid/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin') || url.pathname.startsWith('/vid/') || url.pathname.startsWith('/videos/')) return;
   e.respondWith(
     fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }

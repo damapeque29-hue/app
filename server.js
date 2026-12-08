@@ -32,7 +32,7 @@ const DEFAULT_SETTINGS = {
 };
 const SEED = [
   { name: 'Concha rosa', description: 'La clásica de fresa, con su costra rayadita y todo.', price: 7, image: '/fotos/concha-rosa.webp', stock: null, active: true, sort: 1 },
-  { name: 'Concha de vainilla', description: 'Amarilla y doradita, como recién salida del horno.', price: 7, image: '/fotos/concha-vainilla.webp', stock: null, active: true, sort: 2 },
+  { name: 'Concha de vainilla', description: 'Amarilla y doradita, como recién salida del horno.', price: 7, image: '/fotos/concha-vainilla.webp', video: '/videos/concha-vainilla.mp4', stock: null, active: true, sort: 2 },
   { name: 'Molcajete', description: 'Con su tejolote y textura de piedra volcánica.', price: 7, image: '/fotos/molcajete.webp', stock: null, active: true, sort: 3 }
 ];
 
@@ -107,7 +107,7 @@ function cleanProduct(b) {
   const image = str(b.image, 300);
   if (image && !image.startsWith('/')) throw new HttpError(400, 'Sube la foto desde el panel.');
   const video = str(b.video, 300);
-  if (video && !/^\/vid\/[a-f0-9]{24}$/.test(video)) throw new HttpError(400, 'Sube el video desde el panel.');
+  if (video && !/^\/(vid\/[a-f0-9]{24}|videos\/[a-z0-9-]+\.mp4)$/.test(video)) throw new HttpError(400, 'Sube el video desde el panel.');
   return { name, description: str(b.description, 400), price: money(price), image, video, stock, active: b.active !== false, sort: Number.parseInt(b.sort, 10) || 0 };
 }
 function cleanSettings(b, prev) {
@@ -126,6 +126,13 @@ function cleanSettings(b, prev) {
 /* ---------- App ---------- */
 async function main() {
   const store = await createStore(DEFAULT_SETTINGS, SEED);
+  // Pone el video de la concha de vainilla en las tiendas que ya existían, una sola vez:
+  // si después se quita o se cambia desde el panel, se respeta.
+  await store.runOnce('video-concha-vainilla', async () => {
+    for (const p of await store.listProducts(true)) {
+      if (p.image === '/fotos/concha-vainilla.webp' && !p.video) await store.saveProduct({ ...p, video: '/videos/concha-vainilla.mp4' });
+    }
+  });
   // Los ajustes guardados antes pueden traer MXN; la moneda siempre es la de la tienda.
   const getSettings = async () => {
     const s = await store.getSettings();

@@ -21,7 +21,7 @@ const rel = s => s.replace(/(["'(])\/(fotos\/|icon\.svg|styles\.css|app\.js|mani
   for (const p of data.products) {
     if (!p.video) continue;
     const buf = Buffer.from(await (await fetch(base + p.video)).arrayBuffer());
-    const name = `videos/${p.video.split('/').pop()}.mp4`;
+    const name = `videos/${p.video.split('/').pop().replace(/\.mp4$/, '')}.mp4`;
     fs.mkdirSync(path.join(out, 'videos'), { recursive: true });
     fs.writeFileSync(path.join(out, name), buf);
     p.video = name;
