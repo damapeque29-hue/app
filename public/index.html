@@ -23,7 +23,7 @@
   <div class="wrap">
     <a class="brand" href="#inicio"><img src="/icon.svg" alt=""><span data-bind="storeName">Mini Antojos</span></a>
     <nav class="links" aria-label="Secciones">
-      <a href="#catalogo">Llaveros</a><a href="#especiales">Pedidos especiales</a><a href="#rastrear">Rastrear pedido</a><a href="#preguntas">Preguntas</a>
+      <a href="#catalogo">Llaveros</a><a href="#rastrear">Rastrear pedido</a><a href="#preguntas">Preguntas</a>
     </nav>
     <div class="top-actions">
       <button class="btn btn-ghost" id="installBtn" type="button" hidden>Instalar app</button>
@@ -45,7 +45,6 @@
         <p class="lead" data-bind="tagline">Antojitos mexicanos en miniatura, modelados a mano para tus llaves.</p>
         <div class="cta-row">
           <a class="btn btn-main" href="#catalogo">Ver llaveros</a>
-          <a class="btn btn-ghost" href="#especiales">Pedir uno especial</a>
         </div>
         <div class="trust">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Pieza única</span>
@@ -72,30 +71,11 @@
     </div>
   </section>
 
-  <section class="block" id="especiales" style="padding-top:0">
-    <div class="wrap">
-      <div class="special">
-        <div>
-          <h2>¿Se te antoja otro?</h2>
-          <p class="sub">Hacemos tu pan o antojito favorito en miniatura, del color que quieras. Elige una idea o escribe la tuya. Lo agregamos a tu pedido y te decimos el precio por WhatsApp.</p>
-          <div class="ideas" id="ideas"></div>
-        </div>
-        <div class="stack">
-          <div class="field">
-            <label class="lbl" for="sText">¿Qué llavero quieres?</label>
-            <textarea id="sText" maxlength="500" placeholder="Ej: una concha de chocolate y una dona rosa"></textarea>
-          </div>
-          <button class="btn btn-main" id="sAdd" type="button">Agregar al pedido</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="block" style="padding-top:0">
     <div class="wrap">
       <div class="head"><h2>Cómo comprar</h2></div>
       <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Elige tus llaveros</h3><p>Agrégalos al carrito o pide uno especial.</p></div>
+        <div class="step"><div class="n">1</div><h3>Elige tus llaveros</h3><p>Agrégalos al carrito.</p></div>
         <div class="step"><div class="n">2</div><h3>Haz tu pedido</h3><p>Escribe tus datos y elige entrega y forma de pago.</p></div>
         <div class="step"><div class="n">3</div><h3>Confirmamos</h3><p>Te escribimos por WhatsApp con tu folio y los datos de pago.</p></div>
         <div class="step"><div class="n">4</div><h3>Recibe</h3><p>Sigue tu pedido aquí mismo con tu folio.</p></div>
@@ -112,7 +92,7 @@
         </div>
         <form id="trackForm" novalidate>
           <div class="field"><label class="lbl" for="tFolio">Folio</label><input type="text" id="tFolio" placeholder="Ej: MI-7UY4UW" autocapitalize="characters" required></div>
-          <div class="field"><label class="lbl" for="tPhone">Últimos 4 dígitos</label><input type="tel" id="tPhone" inputmode="numeric" maxlength="4" placeholder="6389" required></div>
+          <div class="field"><label class="lbl" for="tPhone">Últimos 4 dígitos</label><input type="tel" id="tPhone" inputmode="numeric" maxlength="4" placeholder="1234" required></div>
           <button class="btn btn-main" type="submit">Buscar</button>
           <div class="result" id="trackResult" aria-live="polite"></div>
         </form>
@@ -125,8 +105,8 @@
       <div class="head"><h2>Preguntas frecuentes</h2></div>
       <div class="faq">
         <details><summary>¿De qué están hechos?</summary><p>De arcilla polimérica modelada a mano, con barniz brillante y argolla metálica.</p></details>
-        <details><summary>¿Cuánto tardan?</summary><p>Los llaveros del catálogo se entregan en 1 a 3 días. Los pedidos especiales tardan de 4 a 7 días.</p></details>
-        <details><summary>¿Cómo pago?</summary><p>Por Zelle. Después de hacer tu pedido te mandamos los datos por WhatsApp. En pedidos especiales pedimos 50% de anticipo.</p></details>
+        <details><summary>¿Cuánto tardan?</summary><p>Los llaveros del catálogo se entregan en 1 a 3 días.</p></details>
+        <details><summary>¿Cómo pago?</summary><p>Por Zelle. Después de hacer tu pedido te mandamos los datos por WhatsApp.</p></details>
         <details><summary>¿Hacen envíos?</summary><p>Sí. El costo depende de tu ciudad y te lo confirmamos por WhatsApp antes de cobrar.</p></details>
         <details><summary>¿Hacen pedidos para eventos?</summary><p>Sí, hacemos recuerdos para fiestas, bodas, XV años, baby showers y empresas. Escríbenos con la cantidad y la fecha.</p></details>
       </div>

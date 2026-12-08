@@ -1,7 +1,6 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const IDEAS = ['Concha de chocolate', 'Dona', 'Tamal', 'Taco', 'Elote', 'Cafecito de olla', 'Pan de muerto', 'Rosca de reyes'];
 const STATUS_LABEL = { nuevo: 'Recibido', confirmado: 'Confirmado', pagado: 'Pagado', enviado: 'En camino', entregado: 'Entregado', cancelado: 'Cancelado' };
 const FLOW = ['nuevo', 'confirmado', 'pagado', 'enviado', 'entregado'];
 
@@ -153,22 +152,6 @@ function openView(id) {
 $('#pvClose').onclick = () => pv.close();
 pv.addEventListener('click', e => { if (e.target === pv) pv.close(); });
 pv.addEventListener('close', () => { const v = $('#pvIn video'); if (v) v.pause(); });
-
-/* ---------- Pedidos especiales ---------- */
-const sText = $('#sText');
-$('#ideas').innerHTML = IDEAS.map(i => `<button class="idea" type="button">${esc(i)}</button>`).join('');
-$('#ideas').addEventListener('click', e => {
-  const b = e.target.closest('.idea'); if (!b) return;
-  sText.value = sText.value.trim() ? `${sText.value.trim()}, ${b.textContent}` : b.textContent;
-  sText.focus();
-});
-$('#sAdd').addEventListener('click', () => {
-  const v = sText.value.trim();
-  if (!v) { toast('Escribe qué llavero quieres'); sText.focus(); return; }
-  cart.special = cart.special ? `${cart.special}; ${v}` : v;
-  sText.value = ''; persist(); renderCart(); bump();
-  toast('Pedido especial agregado');
-});
 
 /* ---------- Carrito / pago ---------- */
 const drawer = $('#drawer'), scrim = $('#scrim');
