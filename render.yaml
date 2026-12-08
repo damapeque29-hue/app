@@ -1,0 +1,28 @@
+# Configuración para publicar la tienda en Render (render.com → New → Blueprint).
+# Crea el servidor de la tienda y la base de datos, y los conecta entre sí.
+services:
+  - type: web
+    name: mini-antojos
+    runtime: node
+    plan: starter          # Siempre encendido. "free" se apaga sin visitas y tarda en abrir.
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true       # Cada cambio en la rama main se publica solo.
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mini-antojos-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false        # Render te la pide al crear: es la contraseña del panel /admin.
+
+databases:
+  - name: mini-antojos-db
+    plan: basic-256mb      # Guarda pedidos, productos, fotos y videos.
+    databaseName: mini_antojos
+    user: mini_antojos
