@@ -5,7 +5,8 @@
   "description": "Tienda en línea de llaveros artesanales con pedidos y panel de ventas",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "preview": "node tools/build-preview.js"
   },
   "engines": {
     "node": ">=18"
