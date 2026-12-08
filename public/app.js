@@ -91,6 +91,7 @@ function renderGrid() {
       <button class="ph" type="button" data-view="${p.id}" aria-label="Ver ${esc(p.name)} en grande">
         ${p.image ? `<img src="${esc(p.image)}" alt="Llavero ${esc(p.name)}" loading="lazy" width="400" height="500">` : ''}
         ${stockBadge(p)}
+        ${p.video ? '<span class="vid-tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video</span>' : ''}
       </button>
       <div class="info">
         <h3>${esc(p.name)}</h3>
@@ -109,8 +110,14 @@ $('#grid').addEventListener('click', e => {
 const pv = $('#pv');
 function openView(id) {
   const p = product(id); if (!p) return;
+  const photo = p.image ? `<img src="${esc(p.image)}" alt="Llavero ${esc(p.name)}">` : '<div></div>';
   $('#pvIn').innerHTML = `
-    ${p.image ? `<img src="${esc(p.image)}" alt="Llavero ${esc(p.name)}">` : '<div></div>'}
+    ${p.video ? `<div class="pv-media">
+        <video src="${esc(p.video)}" ${p.image ? `poster="${esc(p.image)}"` : ''} autoplay muted loop playsinline preload="metadata" aria-label="Video del llavero ${esc(p.name)}"></video>
+        ${photo}
+        <div class="pv-tabs" role="group" aria-label="Ver"><button type="button" data-pvm="video" aria-pressed="true">Video</button>${p.image ? '<button type="button" data-pvm="foto" aria-pressed="false">Foto</button>' : ''}</div>
+        <button type="button" class="pv-sound" data-pvs aria-label="Activar sonido">Activar sonido</button>
+      </div>` : photo}
     <div class="pv-info">
       <span class="eyebrow">Hecho a mano</span>
       <h2>${esc(p.name)}</h2>
@@ -126,11 +133,26 @@ function openView(id) {
     const b = e.target.closest('[data-pvq]');
     if (b) { q = Math.max(1, Math.min(maxFor(p), q + +b.dataset.pvq)); $('#pvQty').textContent = q; }
     if (e.target.closest('#pvAdd')) { addToCart(p.id, q); pv.close(); }
+    const media = $('#pvIn .pv-media'), vid = media && media.querySelector('video');
+    const m = e.target.closest('[data-pvm]');
+    if (m && vid) {
+      const showVideo = m.dataset.pvm === 'video';
+      media.classList.toggle('foto', !showVideo);
+      media.querySelectorAll('[data-pvm]').forEach(x => x.setAttribute('aria-pressed', String(x === m)));
+      if (showVideo) vid.play().catch(() => {}); else vid.pause();
+    }
+    const s = e.target.closest('[data-pvs]');
+    if (s && vid) {
+      vid.muted = !vid.muted; if (!vid.muted) vid.play().catch(() => {});
+      s.textContent = vid.muted ? 'Activar sonido' : 'Silenciar'; s.setAttribute('aria-label', s.textContent);
+    }
+    if (vid && e.target === vid) { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); }
   };
   pv.showModal();
 }
 $('#pvClose').onclick = () => pv.close();
 pv.addEventListener('click', e => { if (e.target === pv) pv.close(); });
+pv.addEventListener('close', () => { const v = $('#pvIn video'); if (v) v.pause(); });
 
 /* ---------- Pedidos especiales ---------- */
 const sText = $('#sText');

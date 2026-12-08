@@ -175,7 +175,7 @@ async function renderProductos() {
     <div class="prods">${products.map(p => `
       <div class="prod">
         ${p.image ? `<img src="${esc(p.image)}" alt="">` : '<div class="ph0"></div>'}
-        <div class="nm"><b>${esc(p.name)}</b> ${p.active ? '' : '<span class="pill">Oculto</span>'}
+        <div class="nm"><b>${esc(p.name)}</b> ${p.active ? '' : '<span class="pill">Oculto</span>'} ${p.video ? '<span class="pill">Video</span>' : ''}
           <small>${fmt(p.price)} · ${p.stock == null ? 'Sin límite de existencias' : p.stock === 0 ? 'Agotado' : `${p.stock} en existencia`}</small></div>
         <button class="btn btn-sm btn-ghost" type="button" data-edit-p="${p.id}">Editar</button>
       </div>`).join('') || '<p class="muted">Aún no tienes productos.</p>'}</div>`;
@@ -192,6 +192,13 @@ function renderEditor() {
         <span id="imgPrev">${p.image ? `<img src="${esc(p.image)}" alt="">` : '<div class="ph0"></div>'}</span>
         <div class="stack"><label class="btn btn-sm btn-ghost" for="pImg" style="cursor:pointer">Subir foto</label>
           <input type="file" id="pImg" accept="image/*" class="sr"><small class="muted">Se ajusta sola. Usa fotos verticales.</small></div>
+      </div>
+      <div class="img-pick">
+        <span id="vidPrev">${vidPreview(p.video)}</span>
+        <div class="stack"><div class="o-actions" style="margin:0"><label class="btn btn-sm btn-ghost" for="pVid" style="cursor:pointer">${p.video ? 'Cambiar video' : 'Subir video'}</label>
+          ${p.video ? '<button class="btn btn-sm btn-ghost" type="button" id="vidDel">Quitar video</button>' : ''}</div>
+          <input type="file" id="pVid" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov" class="sr">
+          <small class="muted">Opcional. Un video corto (5 a 15 segundos), MP4 o MOV, de hasta 25 MB. Se ve al abrir el llavero en grande.</small></div>
       </div>
       <div class="form-grid">
         <div class="field full"><label class="lbl" for="pName">Nombre</label><input type="text" id="pName" maxlength="80" value="${esc(p.name)}" required></div>
@@ -217,9 +224,24 @@ function renderEditor() {
       editing.image = r.url; $('#imgPrev').innerHTML = `<img src="${r.url}" alt="">`; toast('Foto subida');
     } catch (ex) { toast(ex.message); $('#imgPrev').innerHTML = editing.image ? `<img src="${esc(editing.image)}" alt="">` : '<div class="ph0"></div>'; }
   };
+  $('#pVid').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const type = f.type || (/\.mov$/i.test(f.name) ? 'video/quicktime' : 'video/mp4');
+    if (f.size > 25 * 1024 * 1024) { toast('El video pesa más de 25 MB. Recórtalo a unos 15 segundos.'); e.target.value = ''; return; }
+    $('#vidPrev').innerHTML = '<div class="ph0" style="display:grid;place-items:center;font-size:.8rem">Subiendo…</div>';
+    try {
+      const r = await fetch('/api/admin/videos', { method: 'POST', headers: { 'Content-Type': type }, body: f });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 413) throw new Error('El video pesa más de 25 MB. Recórtalo a unos 15 segundos.');
+      if (!r.ok) throw new Error(d.error || 'No se pudo subir el video.');
+      editing.video = d.url; toast('Video subido. Dale Guardar para que salga en la tienda.');
+    } catch (ex) { toast(ex.message); }
+    renderEditorKeep();
+  };
+  if ($('#vidDel')) $('#vidDel').onclick = () => { editing.video = ''; renderEditorKeep(); };
   $('#pForm').onsubmit = async e => {
     e.preventDefault();
-    const body = { name: $('#pName').value, description: $('#pDesc').value, price: $('#pPrice').value, stock: $('#pStock').value, sort: $('#pSort').value, active: $('#pActive').checked, image: editing.image };
+    const body = { name: $('#pName').value, description: $('#pDesc').value, price: $('#pPrice').value, stock: $('#pStock').value, sort: $('#pSort').value, active: $('#pActive').checked, image: editing.image, video: editing.video || '' };
     try {
       await api(p.id ? `/api/admin/products/${p.id}` : '/api/admin/products', { method: p.id ? 'PUT' : 'POST', body });
       toast('Producto guardado'); editing = null; renderProductos();
@@ -229,6 +251,14 @@ function renderEditor() {
     $('#del').onclick = () => { $('#delConfirm').hidden = false; };
     $('#delYes').onclick = async () => { try { await api(`/api/admin/products/${p.id}`, { method: 'DELETE' }); toast('Producto eliminado'); editing = null; renderProductos(); } catch (ex) { toast(ex.message); } };
   }
+}
+function vidPreview(url) {
+  return url ? `<video src="${esc(url)}" muted loop autoplay playsinline style="width:96px;height:120px;object-fit:cover;border-radius:14px;background:var(--photo)"></video>` : '<div class="ph0" style="display:grid;place-items:center;font-size:.8rem;color:var(--muted)">Sin video</div>';
+}
+// Vuelve a dibujar el editor sin perder lo que ya se escribió.
+function renderEditorKeep() {
+  Object.assign(editing, { name: $('#pName').value, description: $('#pDesc').value, price: $('#pPrice').value, stock: $('#pStock').value, sort: $('#pSort').value, active: $('#pActive').checked });
+  renderEditor();
 }
 function resize(file) {
   return new Promise((ok, bad) => {

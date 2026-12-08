@@ -41,6 +41,7 @@ const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch
 const str = (v, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const money = n => Math.round(n * 100) / 100;
 const CURRENCY = 'USD'; // La tienda vende en Estados Unidos.
+const VIDEO_MAX = 25 * 1024 * 1024; // 25 MB: unos 15 segundos de video del celular.
 const digits = s => String(s || '').replace(/\D/g, '');
 
 /* ---------- Límite de solicitudes simple ---------- */
@@ -105,7 +106,9 @@ function cleanProduct(b) {
   if (stock != null && (!Number.isInteger(stock) || stock < 0)) throw new HttpError(400, 'Las existencias deben ser un número entero o quedar vacías.');
   const image = str(b.image, 300);
   if (image && !image.startsWith('/')) throw new HttpError(400, 'Sube la foto desde el panel.');
-  return { name, description: str(b.description, 400), price: money(price), image, stock, active: b.active !== false, sort: Number.parseInt(b.sort, 10) || 0 };
+  const video = str(b.video, 300);
+  if (video && !/^\/vid\/[a-f0-9]{24}$/.test(video)) throw new HttpError(400, 'Sube el video desde el panel.');
+  return { name, description: str(b.description, 400), price: money(price), image, video, stock, active: b.active !== false, sort: Number.parseInt(b.sort, 10) || 0 };
 }
 function cleanSettings(b, prev) {
   const s = { ...prev };
@@ -192,7 +195,7 @@ async function main() {
 
   app.get('/img/:id', wrap(async (req, res) => {
     const img = /^[a-f0-9]{24}$/.test(req.params.id) ? await store.getImage(req.params.id) : null;
-    if (!img) return res.status(404).end();
+    if (!img || !img.mime.startsWith('image/')) return res.status(404).end();
     res.set({ 'Content-Type': img.mime, 'Cache-Control': 'public, max-age=31536000, immutable' }).send(img.data);
   }));
 
@@ -245,6 +248,29 @@ async function main() {
       top: Object.entries(top).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, qty]) => ({ name, qty })),
       series
     });
+  }));
+
+  // Videos de producto: se suben como archivo (sin base64) y se sirven por partes,
+  // porque Safari en iPhone solo reproduce videos que se pueden pedir por rangos.
+  const VIDEO_TYPES = ['video/mp4', 'video/quicktime', 'video/webm'];
+  app.post('/api/admin/videos', requireAdmin, express.raw({ type: VIDEO_TYPES, limit: VIDEO_MAX }), wrap(async (req, res) => {
+    const mime = String(req.headers['content-type'] || '').split(';')[0];
+    if (!VIDEO_TYPES.includes(mime) || !Buffer.isBuffer(req.body) || !req.body.length) throw new HttpError(400, 'Sube un video MP4 o MOV.');
+    const id = crypto.randomBytes(12).toString('hex');
+    await store.saveImage(id, mime, req.body);
+    res.status(201).json({ url: `/vid/${id}` });
+  }));
+  app.get('/vid/:id', wrap(async (req, res) => {
+    const v = /^[a-f0-9]{24}$/.test(req.params.id) ? await store.getImage(req.params.id) : null;
+    if (!v || !v.mime.startsWith('video/')) return res.status(404).end();
+    const size = v.data.length;
+    res.set({ 'Content-Type': v.mime === 'video/quicktime' ? 'video/mp4' : v.mime, 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=31536000, immutable' });
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (!m || (m[1] === '' && m[2] === '')) return res.set('Content-Length', size).send(v.data);
+    let start = m[1] === '' ? Math.max(0, size - Number(m[2])) : Number(m[1]);
+    let end = m[1] !== '' && m[2] !== '' ? Math.min(Number(m[2]), size - 1) : size - 1;
+    if (start >= size || start > end) return res.status(416).set('Content-Range', `bytes */${size}`).end();
+    res.status(206).set({ 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 }).send(v.data.subarray(start, end + 1));
   }));
 
   app.get('/api/admin/products', requireAdmin, wrap(async (req, res) => res.json({ products: await store.listProducts(true) })));

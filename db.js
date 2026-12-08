@@ -8,7 +8,7 @@ const num = v => (v == null ? null : Number(v));
 function normProduct(r) {
   return {
     id: Number(r.id), name: r.name, description: r.description || '', price: num(r.price),
-    image: r.image || '', stock: r.stock == null ? null : Number(r.stock), active: !!r.active, sort: Number(r.sort || 0)
+    image: r.image || '', video: r.video || '', stock: r.stock == null ? null : Number(r.stock), active: !!r.active, sort: Number(r.sort || 0)
   };
 }
 function normOrder(r) {
@@ -44,6 +44,7 @@ async function pgStore(url, defaults, seed) {
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
     CREATE TABLE IF NOT EXISTS images (id TEXT PRIMARY KEY, mime TEXT NOT NULL, data BYTEA NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS video TEXT NOT NULL DEFAULT '';
   `);
   const { rows: [{ n }] } = await pool.query('SELECT count(*)::int AS n FROM products');
   if (n === 0) {
@@ -81,10 +82,10 @@ async function pgStore(url, defaults, seed) {
       return rows.map(normProduct);
     },
     async saveProduct(p) {
-      const vals = [p.name, p.description, p.price, p.image, p.stock, p.active, p.sort];
+      const vals = [p.name, p.description, p.price, p.image, p.stock, p.active, p.sort, p.video || ''];
       const { rows } = p.id
-        ? await pool.query('UPDATE products SET name=$1, description=$2, price=$3, image=$4, stock=$5, active=$6, sort=$7 WHERE id=$8 RETURNING *', [...vals, p.id])
-        : await pool.query('INSERT INTO products (name, description, price, image, stock, active, sort) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *', vals);
+        ? await pool.query('UPDATE products SET name=$1, description=$2, price=$3, image=$4, stock=$5, active=$6, sort=$7, video=$8 WHERE id=$9 RETURNING *', [...vals, p.id])
+        : await pool.query('INSERT INTO products (name, description, price, image, stock, active, sort, video) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *', vals);
       return rows[0] ? normProduct(rows[0]) : null;
     },
     async deleteProduct(id) { await pool.query('DELETE FROM products WHERE id = $1', [id]); },

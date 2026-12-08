@@ -17,6 +17,15 @@ const rel = s => s.replace(/(["'(])\/(fotos\/|icon\.svg|styles\.css|app\.js|mani
 
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(path.join(out, 'fotos'), { recursive: true });
+  // Los videos subidos desde el panel se copian a ./videos para que la vista previa los muestre.
+  for (const p of data.products) {
+    if (!p.video) continue;
+    const buf = Buffer.from(await (await fetch(base + p.video)).arrayBuffer());
+    const name = `videos/${p.video.split('/').pop()}.mp4`;
+    fs.mkdirSync(path.join(out, 'videos'), { recursive: true });
+    fs.writeFileSync(path.join(out, name), buf);
+    p.video = name;
+  }
   for (const f of fs.readdirSync(path.join(pub, 'fotos'))) fs.copyFileSync(path.join(pub, 'fotos', f), path.join(out, 'fotos', f));
   fs.copyFileSync(path.join(pub, 'icon.svg'), path.join(out, 'icon.svg'));
   fs.writeFileSync(path.join(out, 'styles.css'), rel(fs.readFileSync(path.join(pub, 'styles.css'), 'utf8')));
