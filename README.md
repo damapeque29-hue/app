@@ -15,7 +15,7 @@ Tienda de llaveros artesanales con carrito, pedidos, seguimiento por folio y pan
 | `DATABASE_URL` | Conexión a PostgreSQL. Sin ella, los datos se guardan en `data.json` (solo para pruebas). |
 | `ADMIN_PASSWORD` | Contraseña del panel `/admin`. |
 | `SESSION_SECRET` | Texto aleatorio largo para firmar la sesión del panel. |
-| `STORE_WHATSAPP` | Número de WhatsApp inicial con código de país (ej. `5277...`). Se puede cambiar en Ajustes. |
+| `STORE_WHATSAPP` | Número de WhatsApp inicial con código de país (ej. `1555...` para Estados Unidos). Se puede cambiar en Ajustes. |
 | `NODE_ENV` | `production` en el servidor. |
 
 ## Correr en tu computadora

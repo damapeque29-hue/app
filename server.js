@@ -19,7 +19,7 @@ const DEFAULT_SETTINGS = {
   tagline: 'Antojitos mexicanos en miniatura, modelados a mano para tus llaves.',
   whatsapp: process.env.STORE_WHATSAPP || '',
   instagram: process.env.STORE_INSTAGRAM || '',
-  currency: 'MXN',
+  currency: 'USD',
   discountMin: 3,
   discountPct: 15,
   shippingCost: 0,
@@ -38,6 +38,7 @@ class HttpError extends Error { constructor(status, msg) { super(msg); this.stat
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const str = (v, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const money = n => Math.round(n * 100) / 100;
+const CURRENCY = 'USD'; // La tienda vende en Estados Unidos.
 const digits = s => String(s || '').replace(/\D/g, '');
 
 /* ---------- Límite de solicitudes simple ---------- */
@@ -120,6 +121,8 @@ function cleanSettings(b, prev) {
 /* ---------- App ---------- */
 async function main() {
   const store = await createStore(DEFAULT_SETTINGS, SEED);
+  // Los ajustes guardados antes pueden traer MXN; la moneda siempre es la de la tienda.
+  const getSettings = async () => ({ ...(await store.getSettings()), currency: CURRENCY });
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -132,13 +135,13 @@ async function main() {
   app.get('/api/health', (req, res) => res.json({ ok: true, store: store.kind }));
 
   app.get('/api/store', wrap(async (req, res) => {
-    const [settings, products] = await Promise.all([store.getSettings(), store.listProducts(false)]);
+    const [settings, products] = await Promise.all([getSettings(), store.listProducts(false)]);
     res.set('Cache-Control', 'no-store');
     res.json({ settings, products });
   }));
 
   app.post('/api/orders', rateLimit('order', 15, 3600e3), wrap(async (req, res) => {
-    const settings = await store.getSettings();
+    const settings = await getSettings();
     if (!settings.acceptingOrders) throw new HttpError(409, 'Por ahora no estamos recibiendo pedidos en línea. Escríbenos por WhatsApp.');
     const b = req.body || {};
     const name = str(b.name, 80), phone = digits(b.phone).slice(0, 15);
@@ -258,9 +261,9 @@ async function main() {
     res.status(201).json({ url: `/img/${id}` });
   }));
 
-  app.get('/api/admin/settings', requireAdmin, wrap(async (req, res) => res.json({ settings: await store.getSettings() })));
+  app.get('/api/admin/settings', requireAdmin, wrap(async (req, res) => res.json({ settings: await getSettings() })));
   app.put('/api/admin/settings', requireAdmin, wrap(async (req, res) => {
-    const prev = await store.getSettings();
+    const prev = await getSettings();
     res.json({ settings: await store.saveSettings(cleanSettings(req.body || {}, prev)) });
   }));
 

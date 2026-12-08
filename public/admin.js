@@ -1,8 +1,8 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nfWhole = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 0 });
-const nfCents = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nfWhole = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const nfCents = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmt = n => (Math.round((n || 0) * 100) % 100 ? nfCents : nfWhole).format(n || 0);
 const LABEL = { nuevo: 'Nuevo', confirmado: 'Confirmado', pagado: 'Pagado', enviado: 'Enviado', entregado: 'Entregado', cancelado: 'Cancelado' };
 const when = d => new Date(d).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
@@ -109,7 +109,7 @@ function renderPedidos() {
   q.oninput = () => { query = q.value; const pos = q.selectionStart; renderPedidos(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
 }
 function waFor(o) {
-  const phone = o.phone.length === 10 ? '52' + o.phone : o.phone;
+  const phone = o.phone.length === 10 ? '1' + o.phone : o.phone;
   const msg = `¡Hola ${o.name}! Te escribo de la tienda por tu pedido ${o.folio} por ${fmt(o.total)}.`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }
@@ -196,7 +196,7 @@ function renderEditor() {
       <div class="form-grid">
         <div class="field full"><label class="lbl" for="pName">Nombre</label><input type="text" id="pName" maxlength="80" value="${esc(p.name)}" required></div>
         <div class="field full"><label class="lbl" for="pDesc">Descripción</label><textarea id="pDesc" maxlength="400">${esc(p.description)}</textarea></div>
-        <div class="field"><label class="lbl" for="pPrice">Precio (MXN)</label><input type="number" id="pPrice" min="0" step="0.5" value="${p.price}" required></div>
+        <div class="field"><label class="lbl" for="pPrice">Precio (USD)</label><input type="number" id="pPrice" min="0" step="0.5" value="${p.price}" required></div>
         <div class="field"><label class="lbl" for="pStock">Existencias</label><input type="number" id="pStock" min="0" step="1" value="${p.stock ?? ''}" placeholder="Vacío = sin límite"></div>
         <div class="field"><label class="lbl" for="pSort">Orden en el catálogo</label><input type="number" id="pSort" step="1" value="${p.sort || 0}"></div>
         <label class="switch"><input type="checkbox" id="pActive" ${p.active ? 'checked' : ''}> Visible en la tienda</label>
@@ -257,7 +257,7 @@ async function renderAjustes() {
       <h2>Ajustes de la tienda</h2>
       <div class="form-grid">
         <div class="field"><label class="lbl" for="sName">Nombre de la tienda</label><input type="text" id="sName" value="${esc(s.storeName)}" maxlength="60"></div>
-        <div class="field"><label class="lbl" for="sWa">WhatsApp (con código de país)</label><input type="tel" id="sWa" value="${esc(s.whatsapp)}" placeholder="527731234567"></div>
+        <div class="field"><label class="lbl" for="sWa">WhatsApp (con código de país)</label><input type="tel" id="sWa" value="${esc(s.whatsapp)}" placeholder="15551234567"></div>
         <div class="field full"><label class="lbl" for="sTag">Frase de la portada</label><input type="text" id="sTag" value="${esc(s.tagline)}" maxlength="200"></div>
         <div class="field"><label class="lbl" for="sIg">Instagram</label><input type="text" id="sIg" value="${esc(s.instagram)}" placeholder="@tutienda"></div>
         <div class="field"><label class="lbl" for="sAnn">Aviso de promoción (franja de arriba)</label><input type="text" id="sAnn" value="${esc(s.announcement)}" maxlength="200" placeholder="Vacío = sin aviso"></div>

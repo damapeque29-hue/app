@@ -50,9 +50,9 @@ async function boot() {
   } catch (_) {
     $('#grid').innerHTML = ''; $('#loadErr').hidden = false; return;
   }
-  const cur = S.settings.currency || 'MXN';
-  const whole = new Intl.NumberFormat('es-MX', { style: 'currency', currency: cur, minimumFractionDigits: 0, maximumFractionDigits: 0 });
-  const cents = new Intl.NumberFormat('es-MX', { style: 'currency', currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const cur = S.settings.currency || 'USD';
+  const whole = new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const cents = new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 });
   fmt = n => (Math.round(n * 100) % 100 ? cents : whole).format(n);
   cart.items = cart.items.filter(i => product(i.id));
   persist();
@@ -70,7 +70,7 @@ function applySettings() {
   const imgs = S.products.filter(p => p.image).slice(0, 3);
   if (imgs.length === 3) $('#heroPics').querySelectorAll('img').forEach((im, i) => { im.src = imgs[[1, 0, 2][i]].image; });
 }
-const prettyPhone = n => { const d = String(n).replace(/\D/g, ''); const l = d.slice(-10); return `${l.slice(0, 3)} ${l.slice(3, 6)} ${l.slice(6)}`; };
+const prettyPhone = n => { const d = String(n).replace(/\D/g, ''); const l = d.slice(-10); return `(${l.slice(0, 3)}) ${l.slice(3, 6)}-${l.slice(6)}`; };
 function waLink(text) {
   const n = String(S.settings.whatsapp || '').replace(/\D/g, '');
   return `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
