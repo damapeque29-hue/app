@@ -265,7 +265,7 @@ async function renderAjustes() {
         <div class="field"><label class="lbl" for="sPct">Descuento (%)</label><input type="number" id="sPct" min="0" max="90" value="${s.discountPct}"></div>
         <div class="field"><label class="lbl" for="sShip">Costo de envío (0 = se acuerda por WhatsApp)</label><input type="number" id="sShip" min="0" step="1" value="${s.shippingCost}"></div>
         <div class="field"><label class="lbl" for="sPick">Texto de entrega en persona</label><input type="text" id="sPick" value="${esc(s.pickupInfo)}" maxlength="200"></div>
-        <div class="field full"><label class="lbl" for="sPay">Datos para transferencia (se muestran al terminar un pedido)</label><textarea id="sPay" maxlength="800" placeholder="Banco, nombre y CLABE">${esc(s.paymentInstructions)}</textarea></div>
+        <div class="field full"><label class="lbl" for="sPay">Datos de Zelle (se muestran al terminar un pedido)</label><textarea id="sPay" maxlength="800" placeholder="Nombre y teléfono o correo registrado en Zelle">${esc(s.paymentInstructions)}</textarea></div>
         <label class="switch full"><input type="checkbox" id="sOpen" ${s.acceptingOrders ? 'checked' : ''}> Recibir pedidos en línea</label>
       </div>
       <p class="err" id="sErr" hidden></p>

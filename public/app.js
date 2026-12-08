@@ -152,6 +152,7 @@ $('#sAdd').addEventListener('click', () => {
 const drawer = $('#drawer'), scrim = $('#scrim');
 function openCart(s = 'cart') {
   if (s) step = s;
+  $('#toast').hidden = true;
   renderCart();
   drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -249,8 +250,7 @@ function renderCheckout(t) {
       <div class="field" id="addrField" ${f.delivery === 'envio' ? '' : 'hidden'}><label class="lbl" for="fAddr">Dirección completa</label><textarea id="fAddr" autocomplete="street-address" maxlength="300" placeholder="Calle, número, colonia, ciudad y código postal">${esc(f.address || '')}</textarea></div>
       <div class="field"><span class="lbl">¿Cómo pagas?</span>
         <div class="choice">
-          <label><input type="radio" name="payment" value="transferencia" ${f.payment !== 'efectivo' ? 'checked' : ''}><span><b>Transferencia</b><small>Te mandamos los datos al confirmar</small></span></label>
-          <label><input type="radio" name="payment" value="efectivo" ${f.payment === 'efectivo' ? 'checked' : ''}><span><b>Efectivo al entregar</b></span></label>
+          <label><input type="radio" name="payment" value="zelle" checked><span><b>Zelle</b><small>Te mandamos los datos al confirmar</small></span></label>
         </div></div>
       <div class="field"><label class="lbl" for="fNotes">Notas (opcional)</label><textarea id="fNotes" maxlength="500" placeholder="Colores, para cuándo lo necesitas, etc."></textarea></div>
       <p class="err" id="coErr" hidden></p>
@@ -270,9 +270,13 @@ function renderCheckout(t) {
   };
   paint();
   const form = $('#coForm');
-  form.addEventListener('change', () => {
+  form.addEventListener('change', e => {
+    remember();
+    // Solo el tipo de entrega cambia el total. Volver a dibujar el pie en otros cambios
+    // reemplazaba el botón justo cuando el cliente lo tocaba al salir de un campo.
+    if (e.target.name !== 'delivery') return;
     $('#addrField').hidden = form.delivery.value !== 'envio';
-    remember(); paint();
+    paint();
   });
   form.addEventListener('input', remember);
   function remember() {
@@ -328,7 +332,7 @@ function renderDone() {
       <div class="folio">${esc(o.folio)}</div>
       <p style="color:var(--muted)">Guárdalo para rastrear tu pedido. Total: <b>${fmt(o.total)}</b>${o.special ? ' + especial a cotizar' : ''}</p>
       <div class="box"><b>Siguiente paso:</b> mándanos tu pedido por WhatsApp para confirmarlo.
-${o.payment === 'transferencia' ? esc(st.paymentInstructions || '') : 'Pagas en efectivo al recibir.'}</div>
+${esc(st.paymentInstructions || '')}</div>
     </div>`;
   $('#drawerFoot').hidden = false;
   $('#drawerFoot').innerHTML = `

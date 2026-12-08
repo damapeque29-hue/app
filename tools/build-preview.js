@@ -29,7 +29,7 @@ const rel = s => s.replace(/(["'(])\/(fotos\/|icon\.svg|styles\.css|app\.js|mani
 (() => {
   const STORE = ${JSON.stringify(data)};
   const DELIVERY = { recoger: 'Entrega en persona', envio: 'Envío a domicilio' };
-  const PAYMENT = { transferencia: 'Transferencia', efectivo: 'Efectivo al entregar' };
+  const PAYMENT = { zelle: 'Zelle' };
   const money = n => Math.round(n * 100) / 100;
   const load = () => { try { return JSON.parse(localStorage.getItem('ma-preview-orders')) || {}; } catch (_) { return {}; } };
   const save = o => { try { localStorage.setItem('ma-preview-orders', JSON.stringify(o)); } catch (_) {} };

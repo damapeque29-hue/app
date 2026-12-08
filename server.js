@@ -12,7 +12,9 @@ const TZ = process.env.STORE_TZ || 'America/Mexico_City';
 
 const STATUSES = ['nuevo', 'confirmado', 'pagado', 'enviado', 'entregado', 'cancelado'];
 const DELIVERY = { recoger: 'Entrega en persona', envio: 'Envío a domicilio' };
-const PAYMENT = { transferencia: 'Transferencia', efectivo: 'Efectivo al entregar' };
+// Formas de pago que se ofrecen ahora; las demás quedan solo para mostrar pedidos viejos.
+const PAYMENT = { zelle: 'Zelle' };
+const PAYMENT_LABEL = { ...PAYMENT, transferencia: 'Transferencia', efectivo: 'Efectivo al entregar' };
 
 const DEFAULT_SETTINGS = {
   storeName: process.env.STORE_NAME || 'Mini Antojos',
@@ -24,7 +26,7 @@ const DEFAULT_SETTINGS = {
   discountPct: 15,
   shippingCost: 0,
   pickupInfo: 'Acordamos el punto de entrega por WhatsApp.',
-  paymentInstructions: 'Te mandamos los datos para transferir por WhatsApp al confirmar tu pedido.',
+  paymentInstructions: 'Al confirmar tu pedido por WhatsApp te mandamos los datos para pagar por Zelle.',
   announcement: 'Especial Navidad: lleva 3 o más y ahorra 15%',
   acceptingOrders: true
 };
@@ -91,7 +93,7 @@ function quote(settings, lines) {
 const publicOrder = o => ({
   folio: o.folio, status: o.status, name: o.name, createdAt: o.createdAt, items: o.items.map(({ name, price, qty }) => ({ name, price, qty })),
   subtotal: o.subtotal, discount: o.discount, shipping: o.shipping, total: o.total, special: o.special,
-  delivery: o.delivery, deliveryLabel: DELIVERY[o.delivery], payment: o.payment, paymentLabel: PAYMENT[o.payment]
+  delivery: o.delivery, deliveryLabel: DELIVERY[o.delivery], payment: o.payment, paymentLabel: PAYMENT_LABEL[o.payment] || o.payment
 });
 
 function cleanProduct(b) {
@@ -122,7 +124,10 @@ function cleanSettings(b, prev) {
 async function main() {
   const store = await createStore(DEFAULT_SETTINGS, SEED);
   // Los ajustes guardados antes pueden traer MXN; la moneda siempre es la de la tienda.
-  const getSettings = async () => ({ ...(await store.getSettings()), currency: CURRENCY });
+  const getSettings = async () => {
+    const s = await store.getSettings();
+    return { ...s, whatsapp: s.whatsapp || DEFAULT_SETTINGS.whatsapp, currency: CURRENCY };
+  };
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -204,7 +209,7 @@ async function main() {
 
   app.get('/api/admin/orders', requireAdmin, wrap(async (req, res) => {
     res.set('Cache-Control', 'no-store');
-    res.json({ orders: await store.listOrders(), statuses: STATUSES, delivery: DELIVERY, payment: PAYMENT });
+    res.json({ orders: await store.listOrders(), statuses: STATUSES, delivery: DELIVERY, payment: PAYMENT_LABEL });
   }));
   app.patch('/api/admin/orders/:id', requireAdmin, wrap(async (req, res) => {
     const b = req.body || {};
