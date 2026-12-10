@@ -33,7 +33,7 @@ const DEFAULT_SETTINGS = {
 const SEED = [
   { name: 'Concha rosa', description: 'La clásica de fresa, con su costra rayadita y todo.', price: 7, image: '/fotos/concha-rosa.webp', stock: null, active: true, sort: 1 },
   { name: 'Concha de vainilla', description: 'Amarilla y doradita, como recién salida del horno.', price: 7, image: '/fotos/concha-vainilla.webp', video: '/videos/concha-vainilla.mp4', stock: null, active: true, sort: 2 },
-  { name: 'Molcajete', description: 'Con su tejolote y textura de piedra volcánica.', price: 7, image: '/fotos/molcajete.webp', stock: null, active: true, sort: 3 }
+  { name: 'Molcajete', description: 'Con su tejolote y textura de piedra volcánica.', price: 7, image: '/fotos/molcajete.webp', video: '/videos/molcajete.mp4', stock: null, active: true, sort: 3 }
 ];
 
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
@@ -126,11 +126,16 @@ function cleanSettings(b, prev) {
 /* ---------- App ---------- */
 async function main() {
   const store = await createStore(DEFAULT_SETTINGS, SEED);
-  // Pone el video de la concha de vainilla en las tiendas que ya existían, una sola vez:
+  // Pone los videos de la concha de vainilla y del molcajete en las tiendas que ya existían, una sola vez:
   // si después se quita o se cambia desde el panel, se respeta.
   await store.runOnce('video-concha-vainilla', async () => {
     for (const p of await store.listProducts(true)) {
       if (p.image === '/fotos/concha-vainilla.webp' && !p.video) await store.saveProduct({ ...p, video: '/videos/concha-vainilla.mp4' });
+    }
+  });
+  await store.runOnce('video-molcajete', async () => {
+    for (const p of await store.listProducts(true)) {
+      if (p.image === '/fotos/molcajete.webp' && !p.video) await store.saveProduct({ ...p, video: '/videos/molcajete.mp4' });
     }
   });
   // Los ajustes guardados antes pueden traer MXN; la moneda siempre es la de la tienda.
