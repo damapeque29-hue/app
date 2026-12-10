@@ -240,3 +240,11 @@ dialog.pv::backdrop { background: rgba(20, 8, 14, .55); }
   .price { font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Botón de música */
+.music-btn .m-on { display: none; }
+.music-btn.on .m-on { display: block; }
+.music-btn.on .m-off { display: none; }
+.music-btn.on { background: var(--accent); color: var(--accent-ink); box-shadow: none; animation: beat 1.43s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .music-btn.on { animation: none; } }
