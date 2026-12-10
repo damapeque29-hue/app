@@ -1,5 +1,5 @@
 // Permite abrir la tienda sin conexión y cargar más rápido. No guarda pedidos ni el panel.
-const VERSION = 'ma-v8';
+const VERSION = 'ma-v9';
 const SHELL = ['/', '/styles.css', '/app.js', '/icon.svg', '/manifest.webmanifest',
   '/fotos/concha-rosa.webp', '/fotos/concha-vainilla.webp', '/fotos/molcajete.webp'];
 

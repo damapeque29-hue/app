@@ -88,7 +88,9 @@ function renderGrid() {
   g.innerHTML = S.products.map(p => `
     <article class="item">
       <button class="ph" type="button" data-view="${p.id}" aria-label="Ver ${esc(p.name)} en grande">
-        ${p.image ? `<img src="${esc(p.image)}" alt="Llavero ${esc(p.name)}" loading="lazy" width="400" height="500">` : ''}
+        ${p.video
+          ? `<video src="${esc(p.video)}" ${p.image ? `poster="${esc(p.image)}"` : ''} autoplay muted loop playsinline preload="auto" aria-label="Video del llavero ${esc(p.name)}"></video>`
+          : p.image ? `<img src="${esc(p.image)}" alt="Llavero ${esc(p.name)}" loading="lazy" width="400" height="500">` : ''}
         ${stockBadge(p)}
         ${p.video ? '<span class="vid-tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video</span>' : ''}
       </button>
