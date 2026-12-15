@@ -68,7 +68,7 @@ nav.links a:hover { color: var(--accent); }
 .hero .lead { margin-top: 16px; font-size: 1.15rem; color: var(--muted); max-width: 44ch; }
 .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none; font-weight: 800; border-radius: 999px; padding: 12px 22px; transition: transform .15s; }
-.btn:hover { transform: translateY(-2px); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } }
 .btn-main { background: var(--accent); color: var(--accent-ink); }
 .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
@@ -159,7 +159,9 @@ footer .brand { justify-content: center; color: var(--ink); margin-bottom: 6px; 
   .hero .wrap, .special, .order { grid-template-columns: 1fr; }
   .hero-pic { order: -1; max-width: 300px; }
   .steps { grid-template-columns: 1fr; }
-  .grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .grid { gap: 14px; }
+  .item .info { padding: 12px 12px 14px; }
+  .item .row { flex-wrap: wrap; }
   nav.links { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
@@ -195,7 +197,7 @@ nav.links a:hover { color: var(--sun); }
 @keyframes slide { to { transform: translateX(-50%); } }
 #catalogo { background: var(--soft); }
 .item { border: 0; border-radius: 26px; box-shadow: 0 10px 30px rgba(120,10,60,.13); transition: transform .2s, box-shadow .2s; }
-.item:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 20px 40px rgba(120,10,60,.22); }
+@media (hover: hover) { .item:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 20px 40px rgba(120,10,60,.22); } }
 .item .ph { margin: 10px 10px 0; border-radius: 18px; overflow: hidden; }
 .price { background: var(--sun); color: #3A2A00; padding: 2px 14px; border-radius: 999px; }
 .add { background: var(--accent); color: var(--accent-ink); padding: 11px 20px; box-shadow: 0 4px 0 var(--hero2); }
@@ -273,6 +275,16 @@ body { font-size: 18px; }
 #catalogo, #pedido { background: radial-gradient(rgba(211,19,108,.1) 2px, transparent 2.6px) 0 0 / 22px 22px, var(--soft); }
 @media (prefers-reduced-motion: reduce) { .hero .btn-main::after, .add::after, .send::after, .story .btn-main::after { animation: none; display: none; } .spark { animation: none; opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { .confeti { display: none; } .stamp, .play { animation: none; } }
+
+/* Pulido final */
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; gap: 20px; } .item .info { padding: 16px 18px 18px; } }
+summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 28px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent); font-family: var(--display); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); background: var(--accent); color: #fff; }
+.note a, footer a { color: inherit; font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.note a:hover { color: var(--accent); } footer a:hover { color: var(--sun); }
+@media (prefers-reduced-motion: reduce) { summary::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -610,9 +622,17 @@ document.getElementById("copy").addEventListener("click", () => {
     navigator.clipboard.writeText(message()).then(() => toast(t("copied")), () => toast(t("noCopy")));
   } catch (_) { toast(t("noCopy")); }
 });
+/* Muestra el número separado: +1 (773) 555-0123 o +52 773 555 0123 */
+function prettyWa(n) {
+  const d = String(n).replace(/\D/g, ""), l = d.slice(-10), cc = d.slice(0, -10);
+  if (l.length < 10) return "+" + d;
+  return cc === "1" ? `+1 (${l.slice(0, 3)}) ${l.slice(3, 6)}-${l.slice(6)}` : `+${cc} ${l.slice(0, 3)} ${l.slice(3, 6)} ${l.slice(6)}`;
+}
 function contact() {
-  document.getElementById("contact").textContent = (CONFIG.whatsapp ? `WhatsApp: +${CONFIG.whatsapp} · ` : "") + `Instagram: ${CONFIG.instagram}`;
-  document.getElementById("ig").textContent = CONFIG.instagram;
+  const ig = CONFIG.instagram.replace(/^@/, "");
+  const igLink = `<a href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener">@${esc(ig)}</a>`;
+  document.getElementById("contact").innerHTML = (CONFIG.whatsapp ? `WhatsApp: <a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${prettyWa(CONFIG.whatsapp)}</a> · ` : "") + `Instagram: ${igLink}`;
+  document.getElementById("ig").innerHTML = igLink;
 }
 contact();
 /* WhatsApp e Instagram vienen de Ajustes en el panel */
