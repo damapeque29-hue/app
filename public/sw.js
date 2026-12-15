@@ -1,7 +1,7 @@
 // Permite abrir la tienda sin conexión y cargar más rápido. No guarda pedidos ni el panel.
-const VERSION = 'ma-v10';
-const SHELL = ['/', '/styles.css', '/app.js', '/music.js', '/icon.svg', '/manifest.webmanifest',
-  '/fotos/concha-rosa.webp', '/fotos/concha-vainilla.webp', '/fotos/molcajete.webp'];
+const VERSION = 'ma-v11';
+const SHELL = ['/', '/music.js', '/icon.svg', '/manifest.webmanifest',
+  '/fotos/concha-rosa.webp', '/fotos/concha-vainilla.webp', '/fotos/molcajete.webp', '/fotos/persona.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

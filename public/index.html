@@ -1,155 +1,674 @@
 <!doctype html>
-<html lang="es-MX">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mini Antojos · Llaveros artesanales</title>
-<meta name="description" content="Llaveros artesanales de antojitos mexicanos en miniatura: conchas, molcajetes y más, modelados a mano. Pide en línea.">
+<meta name="description" content="Llaveros artesanales de pan dulce y antojitos mexicanos en miniatura, hechos a mano en arcilla. Compra 3 y llévate el 4.º gratis.">
 <meta name="theme-color" content="#D3136C">
-<meta property="og:title" content="Mini Antojos · Llaveros artesanales">
-<meta property="og:description" content="Antojitos mexicanos en miniatura, hechos a mano para tus llaves.">
-<meta property="og:image" content="/fotos/concha-rosa.webp">
-<meta property="og:type" content="website">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/styles.css">
+<style>
+/* Layout: vitrina de panadería en una página — portada con foto, catálogo con fotos grandes, pedidos especiales, pedido por WhatsApp */
+:root {
+  --bg: #FFF8FA;
+  --card: #FFFFFF;
+  --ink: #2B1A24;
+  --muted: #74606B;
+  --line: #F0DDE5;
+  --accent: #D3136C;
+  --accent-ink: #FFFFFF;
+  --sun: #F2C230;
+  --stone: #8F8B92;
+  --soft: #FDE3EE;
+  --green: #1E9E6A;
+  --display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --radius: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1117; --card: #261A22; --ink: #F8EEF3; --muted: #C2AEB9; --line: #3D2A35;
+    --accent: #FF5AA2; --accent-ink: #2A0716; --sun: #F5CF57; --stone: #A7A3AA; --soft: #3B1A2A; --green: #44C690;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A1117; --card: #261A22; --ink: #F8EEF3; --muted: #C2AEB9; --line: #3D2A35;
+  --accent: #FF5AA2; --accent-ink: #2A0716; --sun: #F5CF57; --stone: #A7A3AA; --soft: #3B1A2A; --green: #44C690;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+header.top { padding-block: 18px; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.45rem; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.brand .dot { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); box-shadow: inset -6px -4px 0 rgba(0,0,0,.12); }
+nav.links { display: flex; gap: 18px; font-weight: 700; font-size: .95rem; }
+nav.links a { text-decoration: none; color: var(--muted); }
+nav.links a:hover { color: var(--accent); }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; padding-block: 20px 48px; }
+.eyebrow { font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; margin-top: 8px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { margin-top: 16px; font-size: 1.15rem; color: var(--muted); max-width: 44ch; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none; font-weight: 800; border-radius: 999px; padding: 12px 22px; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-main { background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.badge { font-size: .85rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+.hero-pic { position: relative; max-width: 380px; justify-self: center; width: 100%; }
+.hero-pic .ph { aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #F3E9E0; transform: rotate(2deg); box-shadow: 0 18px 40px rgba(60, 20, 40, .18); }
+.hero-pic .sticker { position: absolute; left: -12px; bottom: 22px; background: var(--sun); color: #3A2A00; font-family: var(--display); font-weight: 700; padding: 10px 16px; border-radius: 16px; transform: rotate(-6deg); box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+
+.ph img, .ph svg, .ph video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item .ph { position: relative; }
+.play { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 8px 14px 8px 10px; background: rgba(0,0,0,.65); color: #fff; font-weight: 800; cursor: pointer; }
+.play svg { width: 18px; height: 18px; }
+.play:hover { background: var(--accent); }
+
+/* Promo */
+.promo { background: var(--soft); }
+.promo .wrap { padding-block: 16px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; text-align: center; font-weight: 800; }
+.promo b { color: var(--accent); }
+
+section.block { padding-block: 56px; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.head p { color: var(--muted); max-width: 50ch; }
+
+/* Catálogo */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.item .ph { aspect-ratio: 4 / 5; background: #F3E9E0; }
+.item .info { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.item h3 { font-size: 1.25rem; }
+.item .desc { color: var(--muted); font-size: .93rem; flex: 1; }
+.item .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+.price { font-family: var(--display); font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.add { background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; padding: 9px 18px; font-weight: 800; cursor: pointer; }
+.add:hover { background: var(--accent); color: var(--accent-ink); }
+
+/* Especiales */
+.special { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 28px; align-items: center; }
+.special .ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.idea { padding: 7px 14px; border-radius: 999px; border: 2px solid var(--line); background: transparent; color: var(--ink); font-weight: 700; cursor: pointer; }
+.idea:hover { border-color: var(--accent); }
+.special p.sub { color: var(--muted); margin-top: 10px; }
+.form { display: grid; gap: 14px; min-width: 0; }
+label.lbl { font-weight: 800; font-size: .9rem; display: block; margin-bottom: 6px; }
+input[type=text], select, textarea { width: 100%; padding: 11px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+textarea { resize: vertical; min-height: 84px; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; }
+
+/* Pasos */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.step { padding: 22px; border-radius: var(--radius); border: 2px dashed var(--line); }
+.step .n { font-family: var(--display); font-weight: 700; font-size: 2rem; color: var(--accent); }
+.step h3 { font-size: 1.15rem; margin: 4px 0 6px; }
+.step p { color: var(--muted); font-size: .95rem; }
+
+/* Pedido */
+.order { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: start; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; min-width: 0; }
+.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.line { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.line .nm { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.line .nm small { display: block; color: var(--muted); font-weight: 600; }
+.qty { display: flex; align-items: center; gap: 6px; }
+.qty button { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: transparent; color: var(--ink); font-weight: 800; cursor: pointer; line-height: 1; }
+.line .sub { font-variant-numeric: tabular-nums; font-weight: 800; min-width: 64px; text-align: right; }
+.empty { color: var(--muted); text-align: center; padding: 18px 0; }
+.totals { display: grid; gap: 6px; margin-top: 16px; font-variant-numeric: tabular-nums; }
+.totals div { display: flex; justify-content: space-between; gap: 10px; }
+.totals .disc { color: var(--green); font-weight: 700; }
+.totals .tot { font-family: var(--display); font-size: 1.4rem; font-weight: 700; }
+.hint { font-size: .88rem; color: var(--muted); margin-top: 8px; }
+.send { width: 100%; background: var(--green); color: #fff; }
+.copy { width: 100%; margin-top: 10px; }
+.note { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+
+.faq { display: grid; gap: 10px; max-width: 760px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+summary { font-weight: 800; cursor: pointer; }
+details p { color: var(--muted); margin-top: 8px; }
+
+footer { padding-block: 36px 90px; text-align: center; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); }
+footer .brand { justify-content: center; color: var(--ink); margin-bottom: 6px; }
+
+.float { position: fixed; right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.float .count { background: var(--accent-ink); color: var(--accent); border-radius: 999px; padding: 0 8px; font-size: .85rem; }
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 80px); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 700; z-index: 30; white-space: nowrap; }
+
+@media (max-width: 820px) {
+  .hero .wrap, .special, .order { grid-template-columns: 1fr; }
+  .hero-pic { order: -1; max-width: 300px; }
+  .steps { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  nav.links { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+/* Más llamativo: portada magenta con papel picado, cinta animada, tarjetas con relieve */
+:root { --hero: #D3136C; --hero2: #A50A55; --fresa: #FF8FC0; }
+:root[data-theme="dark"] { --hero: #8E0E4C; --hero2: #5E0832; --fresa: #C2306F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero: #8E0E4C; --hero2: #5E0832; --fresa: #C2306F; } }
+body { overflow-x: clip; }
+h2 { color: var(--accent); }
+.picado { height: 56px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 56'%3E%3Cpath d='M0 6.5H240' stroke='%23fff' stroke-opacity='.6'/%3E%3Cpath fill='%23F2C230' fill-rule='evenodd' d='M4 6h52v34 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8Z M30 12l7 7-7 7-7-7Z M14 24h6v6h-6Z M40 24h6v6h-6Z M28 32h4v4h-4Z'/%3E%3Cpath fill='%2300B3B0' fill-rule='evenodd' d='M64 6h52v34 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8Z M90 12l7 7-7 7-7-7Z M74 24h6v6h-6Z M100 24h6v6h-6Z M88 32h4v4h-4Z'/%3E%3Cpath fill='%23FF7A3D' fill-rule='evenodd' d='M124 6h52v34 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8Z M150 12l7 7-7 7-7-7Z M134 24h6v6h-6Z M160 24h6v6h-6Z M148 32h4v4h-4Z'/%3E%3Cpath fill='%23FFC2DD' fill-rule='evenodd' d='M184 6h52v34 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8 l-6.5 8 l-6.5 -8Z M210 12l7 7-7 7-7-7Z M194 24h6v6h-6Z M220 24h6v6h-6Z M208 32h4v4h-4Z'/%3E%3C/svg%3E") repeat-x 0 0 / 240px 56px; }
+header.top { background: var(--hero); color: #fff; padding-block: 0 4px; }
+header.top .wrap { padding-top: 6px; }
+header.top .brand { color: #fff; }
+.brand .dot { background: var(--sun); }
+nav.links a { color: rgba(255,255,255,.88); }
+nav.links a:hover { color: var(--sun); }
+.hero { position: relative; color: #fff; background: radial-gradient(circle at 78% 35%, var(--fresa) 0, transparent 42%), linear-gradient(165deg, var(--hero), var(--hero2)); }
+.hero::after { content: ""; display: block; height: 24px; background: var(--sun); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M0 12C20 0 40 0 60 12S100 24 120 12V24H0Z'/%3E%3C/svg%3E") repeat-x bottom / 120px 24px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M0 12C20 0 40 0 60 12S100 24 120 12V24H0Z'/%3E%3C/svg%3E") repeat-x bottom / 120px 24px; }
+.hero .wrap { padding-block: 24px 40px; }
+.hero .eyebrow { color: var(--sun); font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); text-shadow: 0 4px 0 rgba(0,0,0,.12); }
+.hero h1 em { color: inherit; display: block; }
+.hero .lead { color: rgba(255,255,255,.92); }
+.hero .btn-main { background: var(--sun); color: #3A2A00; font-size: 1.1rem; padding: 14px 28px; box-shadow: 0 6px 0 #B88A00; }
+.hero .badge { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.35); color: #fff; }
+.hero-pic .ph { border: 8px solid #fff; box-shadow: 0 26px 50px rgba(40,0,20,.45); }
+.hero-pic .sticker { animation: bob 3s ease-in-out infinite; font-size: 1.1rem; }
+@keyframes bob { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(-3deg) translateY(-8px); } }
+.promo { background: var(--sun); color: #3A2A00; overflow: hidden; }
+.promo b { color: #A50A55; }
+.track { display: flex; width: max-content; gap: 48px; padding: 14px 48px 14px 0; animation: slide 24s linear infinite; font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+.track span { white-space: nowrap; }
+@keyframes slide { to { transform: translateX(-50%); } }
+#catalogo { background: var(--soft); }
+.item { border: 0; border-radius: 26px; box-shadow: 0 10px 30px rgba(120,10,60,.13); transition: transform .2s, box-shadow .2s; }
+.item:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 20px 40px rgba(120,10,60,.22); }
+.item .ph { margin: 10px 10px 0; border-radius: 18px; overflow: hidden; }
+.price { background: var(--sun); color: #3A2A00; padding: 2px 14px; border-radius: 999px; }
+.add { background: var(--accent); color: var(--accent-ink); padding: 11px 20px; box-shadow: 0 4px 0 var(--hero2); }
+.add:hover { background: var(--hero2); color: #fff; }
+.step { border: 0; background: var(--card); box-shadow: 0 8px 24px rgba(120,10,60,.1); }
+.step .n { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
+.step:nth-child(2) .n { background: var(--sun); color: #3A2A00; }
+.step:nth-child(3) .n { background: var(--green); }
+#pedido { background: var(--soft); }
+.panel { border: 0; box-shadow: 0 10px 30px rgba(120,10,60,.12); }
+.send { font-size: 1.05rem; box-shadow: 0 5px 0 #137A50; }
+details { border: 0; box-shadow: 0 4px 14px rgba(120,10,60,.08); }
+details[open] summary { color: var(--accent); }
+footer { background: var(--hero2); color: rgba(255,255,255,.85); border: 0; padding-top: 0; }
+footer .brand { color: #fff; margin-top: 24px; }
+.float { animation: pop 2.4s ease-in-out infinite; }
+@keyframes pop { 0%,100% { scale: 1; } 50% { scale: 1.07; } }
+@media (prefers-reduced-motion: reduce) { .track, .float, .hero-pic .sticker { animation: none; } .item { transition: none; } }
+.right { display: flex; align-items: center; gap: 18px; }
+.lang { min-height: 44px; min-width: 52px; padding: 8px 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.55); background: rgba(255,255,255,.16); color: #fff; font-weight: 800; cursor: pointer; }
+.lang:hover { background: var(--sun); color: #3A2A00; border-color: var(--sun); }
+.right { gap: 10px; } nav.links { margin-right: 8px; }
+.music-btn { display: inline-grid; place-items: center; padding: 0; min-width: 44px; }
+.music-btn svg { width: 22px; height: 22px; }
+.music-btn .m-on, .music-btn.on .m-off { display: none; }
+.music-btn.on .m-on { display: block; }
+.music-btn.on { background: var(--sun); color: #3A2A00; border-color: var(--sun); animation: beat 1.43s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .music-btn.on { animation: none; } }
+/* Letras más grandes */
+html { font-size: 112.5%; }
+body { font-size: 18px; }
+.item .desc, .step p, .note, .hint { font-size: 1rem; }
+.badge { font-size: .9rem; }
+/* Confeti, sello y brillo */
+.hero { overflow: hidden; }
+.hero .wrap { position: relative; z-index: 1; }
+.confeti { position: absolute; inset: 0; pointer-events: none; }
+.confeti i { position: absolute; top: -20px; left: var(--x); width: 9px; height: 15px; background: var(--c); border-radius: calc(var(--r) * 50%); opacity: .85; animation: caer var(--t) linear var(--d) infinite; }
+@keyframes caer { to { transform: translateY(110vh) rotate(720deg); } }
+.stamp { position: absolute; top: -18px; right: -14px; z-index: 2; width: 104px; height: 104px; border-radius: 50%; background: var(--sun); color: #A50A55; display: grid; place-content: center; text-align: center; font-family: var(--display); font-weight: 700; font-size: .85rem; line-height: 1.05; outline: 3px dashed #A50A55; outline-offset: -9px; box-shadow: 0 10px 22px rgba(0,0,0,.28); animation: sello 2.6s ease-in-out infinite; }
+.stamp b { display: block; font-size: 1.7rem; }
+.stamp { font-size: .72rem; padding: 0 14px; width: 112px; height: 112px; }
+@keyframes sello { 0%,100% { transform: rotate(12deg) scale(1); } 50% { transform: rotate(3deg) scale(1.08); } }
+.play { animation: brillo 1.8s ease-out infinite; }
+@keyframes brillo { 0% { box-shadow: 0 0 0 0 rgba(242,194,48,.9); } 70%,100% { box-shadow: 0 0 0 14px rgba(242,194,48,0); } }
+.story { background: linear-gradient(160deg, var(--hero), var(--hero2)); color: #fff; }
+.story .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: center; }
+.story figure { margin: 0; border: 8px solid #fff; border-radius: 26px; overflow: hidden; transform: rotate(-1.5deg); box-shadow: 0 24px 50px rgba(40,0,20,.4); aspect-ratio: 16 / 10; }
+.story img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.story h2 { color: var(--sun); }
+.story p { margin-top: 14px; font-size: 1.15rem; color: rgba(255,255,255,.92); }
+.story .btn-main { margin-top: 22px; background: var(--sun); color: #3A2A00; box-shadow: 0 6px 0 #B88A00; }
+@media (max-width: 820px) { .story .wrap { grid-template-columns: 1fr; } }
+.countdown { margin-top: 22px; display: inline-block; background: rgba(0,0,0,.18); border: 2px solid rgba(255,255,255,.3); border-radius: 20px; padding: 12px 16px; }
+.cdl { display: block; font-weight: 800; color: var(--sun); margin-bottom: 6px; font-size: 1.05rem; }
+.cdr { display: flex; gap: 10px; flex-wrap: wrap; }
+.cdr div { background: #fff; color: #A50A55; border-radius: 12px; min-width: 60px; text-align: center; padding: 6px 4px; box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+.cdr b { display: block; font-family: var(--display); font-size: 1.8rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cdr small { font-size: .8rem; font-weight: 800; }
+.luces { display: flex; justify-content: space-around; overflow: hidden; height: 46px; margin: -56px 0 26px; background: linear-gradient(#5A3A4A, #5A3A4A) 0 6px / 100% 2px no-repeat; }
+.luces i { position: relative; width: 13px; height: 19px; margin-top: calc(10px + var(--y)); border-radius: 50% 50% 45% 45%; background: var(--c); box-shadow: 0 0 14px var(--c); animation: blink 1.6s ease-in-out var(--dl) infinite; }
+.luces i::before { content: ""; position: absolute; top: -5px; left: 3.5px; width: 6px; height: 6px; background: #5A3A4A; border-radius: 2px; }
+@keyframes blink { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .luces i { animation: none; } }
+/* Aún más llamativo: brillo en botones, cinta de oferta en tarjetas, destellos y puntitos */
+.hero .btn-main, .add, .send, .story .btn-main { position: relative; overflow: hidden; }
+.hero .btn-main::after, .add::after, .send::after, .story .btn-main::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.6), transparent); transform: translateX(-160%) skewX(-20deg); animation: shine 3.4s ease-in-out infinite; pointer-events: none; }
+.add::after { animation-delay: .4s; } .send::after { animation-delay: 1.1s; }
+@keyframes shine { 0%, 55% { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(380%) skewX(-20deg); } }
+.item { position: relative; }
+.ribbon { position: absolute; top: 22px; left: -42px; z-index: 2; width: 170px; padding: 5px 0; text-align: center; transform: rotate(-45deg); background: var(--sun); color: #A50A55; font-family: var(--display); font-weight: 700; font-size: .95rem; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+.spark { position: absolute; z-index: 3; width: var(--s); height: var(--s); background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 2.2s ease-in-out var(--d) infinite; }
+@keyframes twinkle { 0%, 100% { transform: scale(.3) rotate(0deg); opacity: .2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+#catalogo, #pedido { background: radial-gradient(rgba(211,19,108,.1) 2px, transparent 2.6px) 0 0 / 22px 22px, var(--soft); }
+@media (prefers-reduced-motion: reduce) { .hero .btn-main::after, .add::after, .send::after, .story .btn-main::after { animation: none; display: none; } .spark { animation: none; opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .confeti { display: none; } .stamp, .play { animation: none; } }
+</style>
 </head>
 <body>
-<header class="top" id="top">
+
+<header class="top">
+  <div class="picado" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="brand" href="#inicio"><img src="/icon.svg" alt=""><span data-bind="storeName">Mini Antojos</span></a>
-    <nav class="links" aria-label="Secciones">
-      <a href="#catalogo">Llaveros</a><a href="#rastrear">Rastrear pedido</a><a href="#preguntas">Preguntas</a>
-    </nav>
-    <div class="top-actions">
-      <button class="btn btn-ghost" id="installBtn" type="button" hidden>Instalar app</button>
-      <button class="icon-btn music-btn" id="musicBtn" type="button" aria-label="Prender música" aria-pressed="false">
-        <svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
-        <svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+    <a class="brand" href="#inicio"><span class="dot" aria-hidden="true"></span>Mini Antojos</a>
+    <div class="right">
+      <nav class="links"><a href="#catalogo" data-t="navCat">Llaveros</a><a href="#pedido" data-t="navOrder">Tu pedido</a><a href="#preguntas" data-t="navFaq">Preguntas</a></nav>
+      <button class="lang music-btn" id="musicBtn" type="button" aria-label="Prender música" aria-pressed="false">
+        <svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        <svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
       </button>
-      <button class="icon-btn" id="cartBtn" type="button" aria-label="Abrir carrito">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 10.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-        <span class="cart-count" id="cartCount" hidden>0</span>
-      </button>
+      <button class="lang" id="lang" type="button" aria-label="English">EN</button>
     </div>
   </div>
 </header>
-<div class="promo" id="promo" hidden><div class="wrap" id="promoText"></div></div>
 
 <main id="inicio">
   <section class="hero">
+    <div class="confeti" aria-hidden="true"><i style="--x:81%;--d:-2.6s;--t:8.8s;--c:#F2C230;--r:0"></i><i style="--x:61%;--d:-7.8s;--t:8.2s;--c:#00B3B0;--r:0"></i><i style="--x:22%;--d:-1.1s;--t:9.3s;--c:#FF7A3D;--r:0"></i><i style="--x:50%;--d:-5.4s;--t:9.9s;--c:#FFC2DD;--r:0"></i><i style="--x:95%;--d:-2.2s;--t:8.4s;--c:#FFFFFF;--r:1"></i><i style="--x:8%;--d:-7.6s;--t:7.4s;--c:#F2C230;--r:1"></i><i style="--x:18%;--d:-1.3s;--t:11.9s;--c:#00B3B0;--r:0"></i><i style="--x:70%;--d:-7.7s;--t:11.8s;--c:#FF7A3D;--r:0"></i><i style="--x:3%;--d:-2.9s;--t:11.8s;--c:#FFC2DD;--r:0"></i><i style="--x:88%;--d:-9.4s;--t:10.5s;--c:#FFFFFF;--r:1"></i><i style="--x:40%;--d:-0.2s;--t:9.1s;--c:#F2C230;--r:0"></i><i style="--x:35%;--d:-0.7s;--t:8.5s;--c:#00B3B0;--r:0"></i><i style="--x:78%;--d:-6.8s;--t:8.7s;--c:#FF7A3D;--r:1"></i><i style="--x:57%;--d:-8.2s;--t:9.4s;--c:#FFC2DD;--r:1"></i><i style="--x:12%;--d:-4.8s;--t:10.5s;--c:#FFFFFF;--r:0"></i><i style="--x:30%;--d:-9.8s;--t:7.1s;--c:#F2C230;--r:1"></i></div>
     <div class="wrap">
       <div>
-        <span class="eyebrow">Hechos a mano en arcilla</span>
-        <h1>Antojitos mexicanos <em>para tus llaves.</em></h1>
-        <p class="lead" data-bind="tagline">Antojitos mexicanos en miniatura, modelados a mano para tus llaves.</p>
+        <span class="eyebrow" data-t="eyebrow">Hechos a mano en arcilla</span>
+        <h1 data-t="h1">Antojitos mexicanos <em>para tus llaves.</em></h1>
+        <p class="lead" data-t="lead">Conchas, molcajetes y más, en miniatura. Cada llavero se modela a mano, pieza por pieza, así que no hay dos iguales.</p>
         <div class="cta-row">
-          <a class="btn btn-main" href="#catalogo">Ver llaveros</a>
+          <a class="btn btn-main" href="#catalogo" data-t="cta">Ver llaveros</a>
         </div>
-        <div class="trust">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Pieza única</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Pedido en 2 minutos</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Pagas al confirmar</span>
-        </div>
+        <div class="badges"><span class="badge" data-t="b1">Hecho a mano</span><span class="badge" data-t="b2">Pieza única</span><span class="badge" data-t="b3">Ideal para regalar</span></div>
+        <div class="countdown" id="cd" role="timer" hidden></div>
       </div>
-      <div class="hero-pics" id="heroPics" aria-hidden="true">
-        <figure><img src="/fotos/concha-vainilla.webp" alt=""></figure>
-        <figure><img src="/fotos/concha-rosa.webp" alt=""></figure>
-        <figure><img src="/fotos/molcajete.webp" alt=""></figure>
-        <div class="sticker">¡Recién horneadas!</div>
+      <div class="hero-pic">
+        <div class="ph" data-foto="concha-rosa"></div>
+        <i class="spark" aria-hidden="true" style="top:6%;left:-6%;--s:26px;--d:0s"></i><i class="spark" aria-hidden="true" style="top:38%;right:-8%;--s:20px;--d:0.7s"></i><i class="spark" aria-hidden="true" style="bottom:22%;left:-9%;--s:18px;--d:1.3s"></i><i class="spark" aria-hidden="true" style="bottom:-4%;right:12%;--s:24px;--d:0.4s"></i><i class="spark" aria-hidden="true" style="top:-6%;left:40%;--s:16px;--d:1.6s"></i>
+        <div class="sticker" data-t="sticker">¡Recién horneadas!</div>
+        <div class="stamp" data-t="stamp">¡Oferta!<b>3+1</b>el 4.º gratis</div>
       </div>
     </div>
   </section>
+
+  <div class="promo"><div class="track" id="track"></div></div>
 
   <section class="block" id="catalogo">
+    <div class="luces" id="luces" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="head"><h2>Los llaveros</h2><p>Cada pieza se modela a mano, así que puede variar un poquito de la foto. Toca una foto para verla en grande.</p></div>
-      <div class="grid" id="grid">
-        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
-      </div>
-      <p class="err" id="loadErr" hidden>No pudimos cargar el catálogo. Revisa tu conexión y recarga la página.</p>
+      <div class="head"><h2 data-t="catH">Los llaveros</h2><p data-t="catP">Cada pieza es modelada a mano, así que puede variar un poquito de la foto. Toca “Agregar” para sumarla a tu pedido.</p></div>
+      <div class="grid" id="grid"></div>
     </div>
   </section>
 
-  <section class="block" style="padding-top:0">
+  <section class="block story">
     <div class="wrap">
-      <div class="head"><h2>Cómo comprar</h2></div>
+      <figure><img src="fotos/persona.webp" alt="Persona sonriendo mientras sostiene un llavero de concha rosa" id="storyImg" loading="lazy"></figure>
+      <div>
+        <h2 data-t="storyH">Un antojito que te hace sonreír</h2>
+        <p data-t="storyP">Cada llavero se modela a mano, con paciencia y cariño, para que lleves un pedacito de México contigo a todas partes.</p>
+        <a class="btn btn-main" href="#catalogo" data-t="cta">Ver llaveros</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head"><h2 data-t="howH">Cómo pedir</h2></div>
       <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Elige tus llaveros</h3><p>Agrégalos al carrito.</p></div>
-        <div class="step"><div class="n">2</div><h3>Haz tu pedido</h3><p>Escribe tus datos y elige entrega y forma de pago.</p></div>
-        <div class="step"><div class="n">3</div><h3>Confirmamos</h3><p>Te escribimos por WhatsApp con tu folio y los datos de pago.</p></div>
-        <div class="step"><div class="n">4</div><h3>Recibe</h3><p>Sigue tu pedido aquí mismo con tu folio.</p></div>
+        <div class="step"><div class="n">1</div><h3 data-t="s1h">Elige tus llaveros</h3><p data-t="s1p">Agrégalos desde el catálogo.</p></div>
+        <div class="step"><div class="n">2</div><h3 data-t="s2h">Envía tu pedido</h3><p data-t="s2p">Con un botón nos llega tu pedido por WhatsApp, ya escrito.</p></div>
+        <div class="step"><div class="n">3</div><h3 data-t="s3h">Paga y recibe</h3><p data-t="s3p">Coordinamos el pago y la entrega.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="rastrear" style="padding-top:0">
+  <section class="block" id="pedido">
     <div class="wrap">
-      <div class="track">
-        <div>
-          <h2>Rastrea tu pedido</h2>
-          <p class="sub" style="color:var(--muted);margin-top:10px">Escribe el folio que te dimos al hacer tu pedido y los últimos 4 dígitos de tu teléfono.</p>
+      <div class="head"><h2 data-t="orderH">Tu pedido</h2></div>
+      <div class="order">
+        <div class="panel">
+          <ul class="lines" id="lines"></ul>
+          <div class="totals" id="totals"></div>
         </div>
-        <form id="trackForm" novalidate>
-          <div class="field"><label class="lbl" for="tFolio">Folio</label><input type="text" id="tFolio" placeholder="Ej: MI-7UY4UW" autocapitalize="characters" required></div>
-          <div class="field"><label class="lbl" for="tPhone">Últimos 4 dígitos</label><input type="tel" id="tPhone" inputmode="numeric" maxlength="4" placeholder="1234" required></div>
-          <button class="btn btn-main" type="submit">Buscar</button>
-          <div class="result" id="trackResult" aria-live="polite"></div>
-        </form>
+        <div class="panel form">
+          <div>
+            <label class="lbl" for="cName" data-t="nameL">Tu nombre</label>
+            <input type="text" id="cName" placeholder="Ej: Camila" autocomplete="given-name">
+          </div>
+          <div>
+            <label class="lbl" for="cDeliv" data-t="delivL">Entrega</label>
+            <select id="cDeliv">
+              <option value="0" data-t="deliv0">Entrega en persona</option>
+              <option value="1" data-t="deliv1">Envío a domicilio (costo aparte)</option>
+            </select>
+          </div>
+          <div>
+            <a class="btn send" id="send" href="#" target="_blank" rel="noopener" data-t="sendB">Enviar pedido por WhatsApp</a>
+            <button class="btn btn-ghost copy" id="copy" type="button" data-t="copyB">Copiar pedido</button>
+            <p class="note" id="contact"></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="preguntas" style="padding-top:0">
+  <section class="block" id="preguntas">
     <div class="wrap">
-      <div class="head"><h2>Preguntas frecuentes</h2></div>
+      <div class="head"><h2 data-t="faqH">Preguntas frecuentes</h2></div>
       <div class="faq">
-        <details><summary>¿De qué están hechos?</summary><p>De arcilla polimérica modelada a mano, con barniz brillante y argolla metálica.</p></details>
-        <details><summary>¿Cuánto tardan?</summary><p>Los llaveros del catálogo se entregan en 1 a 3 días.</p></details>
-        <details><summary>¿Cómo pago?</summary><p>Por Zelle. Después de hacer tu pedido te mandamos los datos por WhatsApp.</p></details>
-        <details><summary>¿Hacen envíos?</summary><p>Sí. El costo depende de tu ciudad y te lo confirmamos por WhatsApp antes de cobrar.</p></details>
-        <details><summary>¿Hacen pedidos para eventos?</summary><p>Sí, hacemos recuerdos para fiestas, bodas, XV años, baby showers y empresas. Escríbenos con la cantidad y la fecha.</p></details>
+        <details><summary data-t="q1">¿De qué están hechos?</summary><p data-t="a1">De arcilla polimérica modelada a mano, con barniz brillante y argolla metálica.</p></details>
+        <details><summary data-t="q2">¿Cuánto tardan?</summary><p data-t="a2">Los llaveros del catálogo se entregan en 1 a 3 días.</p></details>
+        <details><summary data-t="q3">¿Cómo pago?</summary><p data-t="a3">Por Zelle. Al confirmar tu pedido por WhatsApp te mandamos los datos.</p></details>
+        <details><summary data-t="q4">¿Hacen envíos?</summary><p data-t="a4">Sí. El costo depende de tu ciudad y se suma al total. Pregúntanos al hacer tu pedido.</p></details>
+        <details><summary data-t="q5">¿Hacen pedidos para eventos?</summary><p data-t="a5">Sí, hacemos recuerdos para fiestas, bodas, XV años, baby showers y empresas. Escríbenos con la cantidad y la fecha.</p></details>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
+  <div class="picado" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
-      <div class="brand"><img src="/icon.svg" alt="" width="26" height="26"><span data-bind="storeName">Mini Antojos</span></div>
-      <p>Llaveros artesanales hechos a mano en México.</p>
-    </div>
-    <div id="contactLinks" style="display:grid;gap:4px"></div>
+    <div class="brand"><span class="dot" aria-hidden="true"></span>Mini Antojos</div>
+    <p><span data-t="foot">Llaveros artesanales hechos a mano</span> · <span id="ig"></span></p>
   </div>
 </footer>
 
-<a class="btn btn-main float" href="#" id="floatBtn" hidden>Ver carrito · <span id="floatTotal"></span></a>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
-  <div class="drawer-head">
-    <div>
-      <h2 id="drawerTitle">Tu carrito</h2>
-      <div class="steps-mini" id="stepsMini"><span data-s="cart">Carrito</span>›<span data-s="checkout">Datos</span>›<span data-s="done">Listo</span></div>
-    </div>
-    <button class="icon-btn" id="closeDrawer" type="button" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="drawer-body" id="drawerBody"></div>
-  <div class="drawer-foot" id="drawerFoot"></div>
-</aside>
-
-<dialog class="pv" id="pv">
-  <button class="icon-btn pv-close" type="button" id="pvClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <div class="pv-in" id="pvIn"></div>
-</dialog>
-
+<a class="btn btn-main float" href="#pedido" id="floatBtn" hidden><span data-t="floatB">Tu pedido</span> <span class="count" id="floatCount">0</span></a>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="/app.js" defer></script>
+
+<script>
+{
+/* ====== CONFIGURA TU TIENDA AQUÍ ====== */
+const CONFIG = {
+  whatsapp: "",   // sale de Ajustes en el panel (/admin): el número no va en el código
+  instagram: "@miniantojos",
+  moneda: "$",
+  compra: 3,     // promo: compra 3...
+  gratis: 1      // ...y llévate 1 gratis (el de menor precio)
+};
+const PRODUCTOS = [
+  { id: "concha-rosa", precio: 7, foto: "fotos/concha-rosa.webp", video: "videos/concha-rosa.mp4",
+    nombre: { es: "Concha rosa", en: "Pink concha" },
+    desc: { es: "La clásica de fresa, con su costra rayadita y todo.", en: "The classic strawberry one, striped sugar topping and all." } },
+  { id: "concha-vainilla", precio: 7, foto: "fotos/concha-vainilla.webp", video: "videos/concha-vainilla.mp4",
+    nombre: { es: "Concha de vainilla", en: "Vanilla concha" },
+    desc: { es: "Amarilla y doradita, como recién salida del horno.", en: "Yellow and golden, like it just came out of the oven." } },
+  { id: "molcajete", precio: 7, foto: "fotos/molcajete.webp", video: "videos/molcajete.mp4",
+    nombre: { es: "Molcajete", en: "Molcajete" },
+    desc: { es: "Con su tejolote y textura de piedra volcánica.", en: "Stone mortar with its pestle and a volcanic-rock texture." } }
+];
+/* ===================================== */
+
+const N = CONFIG.compra + CONFIG.gratis;
+const T = {
+  es: {
+    navCat: "Llaveros", navOrder: "Tu pedido", navFaq: "Preguntas",
+    eyebrow: "Hechos a mano en arcilla",
+    h1: "Antojitos mexicanos <em>para tus llaves.</em>",
+    lead: "Conchas, molcajetes y más, en miniatura. Cada llavero se modela a mano, pieza por pieza, así que no hay dos iguales.",
+    stamp: `¡Oferta!<b>${CONFIG.compra}+${CONFIG.gratis}</b>el ${N}.º gratis`,
+    cta: "Ver llaveros", b1: "Hecho a mano", b2: "Pieza única", b3: "Ideal para regalar", sticker: "¡Recién horneadas!",
+    promo: () => [`🎄 Oferta de Navidad: <b>compra ${CONFIG.compra} y llévate el ${N}.º gratis</b>`, "Perfectos para el <b>intercambio de regalos</b>", "<b>Hechos a mano</b>, pieza por pieza", "Pide fácil por <b>WhatsApp</b>"],
+    catH: "Los llaveros", catP: "Cada pieza es modelada a mano, así que puede variar un poquito de la foto. Toca “Agregar” para sumarla a tu pedido.",
+    cdL: "Faltan para Navidad", cdD: "días", cdH: "horas", cdM: "min", cdS: "seg", xmas: "¡Feliz Navidad!",
+    d3H: "Gírala en 3D", d3P: "Escoge un llavero y muévelo con el dedo o el mouse para verlo por todos lados.", drag: "Arrastra para girarlo", cRosa: "Concha rosa", cVain: "Concha de vainilla", cMol: "Molcajete",
+    storyH: "Un antojito que te hace sonreír", storyP: "Cada llavero se modela a mano, con paciencia y cariño, para que lleves un pedacito de México contigo a todas partes.", storyAlt: "Persona sonriendo mientras sostiene un llavero de concha rosa",
+    howH: "Cómo pedir", s1h: "Elige tus llaveros", s1p: "Agrégalos desde el catálogo.", s2h: "Envía tu pedido", s2p: "Con un botón nos llega tu pedido por WhatsApp, ya escrito.", s3h: "Paga y recibe", s3p: "Coordinamos el pago y la entrega.",
+    orderH: "Tu pedido", nameL: "Tu nombre", namePh: "Ej: Camila", delivL: "Entrega", deliv0: "Entrega en persona", deliv1: "Envío a domicilio (costo aparte)",
+    sendB: "Enviar pedido por WhatsApp", copyB: "Copiar pedido",
+    faqH: "Preguntas frecuentes",
+    q1: "¿De qué están hechos?", a1: "De arcilla polimérica modelada a mano, con barniz brillante y argolla metálica.",
+    q2: "¿Cuánto tardan?", a2: "Los llaveros del catálogo se entregan en 1 a 3 días.",
+    q3: "¿Cómo pago?", a3: "Por Zelle. Al confirmar tu pedido por WhatsApp te mandamos los datos.",
+    q4: "¿Hacen envíos?", a4: "Sí. El costo depende de tu ciudad y se suma al total. Pregúntanos al hacer tu pedido.",
+    q5: "¿Hacen pedidos para eventos?", a5: "Sí, hacemos recuerdos para fiestas, bodas, XV años, baby showers y empresas. Escríbenos con la cantidad y la fecha.",
+    foot: "Llaveros artesanales hechos a mano", floatB: "Tu pedido",
+    ribbon: "¡Oferta 3+1!", add: "Agregar", video: "Ver video", keychain: "Llavero", added: "Agregado: ", empty: "Tu pedido está vacío. Agrega llaveros desde el catálogo.",
+    sub: "Subtotal", disc: "Llaveros gratis", tot: "Total", more: k => k <= 0 ? "¡Agrega uno más y te sale gratis!" : `Agrega ${k} más y te llevas uno gratis.`,
+    first: "Primero agrega un llavero", copied: "Pedido copiado", noCopy: "No se pudo copiar. Usa el botón de WhatsApp.",
+    msgHi: "¡Hola! Quiero hacer este pedido:", msgDeliv: "Entrega", msgName: "Mi nombre", minus: "Quitar uno", plus: "Agregar uno", other: "English"
+  },
+  en: {
+    navCat: "Keychains", navOrder: "Your order", navFaq: "FAQ",
+    eyebrow: "Handmade in clay",
+    h1: "Mexican treats <em>for your keys.</em>",
+    lead: "Conchas, molcajetes and more, in miniature. Every keychain is sculpted by hand, piece by piece, so no two are alike.",
+    stamp: `Offer!<b>${CONFIG.compra}+${CONFIG.gratis}</b>${N}th one free`,
+    cta: "See keychains", b1: "Handmade", b2: "One of a kind", b3: "Perfect for gifting", sticker: "Fresh from the oven!",
+    promo: () => [`🎄 Christmas offer: <b>buy ${CONFIG.compra}, get the ${N}th one free</b>`, "Perfect for <b>gift exchanges</b>", "<b>Handmade</b>, piece by piece", "Easy ordering on <b>WhatsApp</b>"],
+    catH: "The keychains", catP: "Each piece is sculpted by hand, so it may look a little different from the photo. Tap “Add” to put it in your order.",
+    cdL: "Christmas is in", cdD: "days", cdH: "hours", cdM: "min", cdS: "sec", xmas: "Merry Christmas!",
+    d3H: "Spin it in 3D", d3P: "Pick a keychain and turn it with your finger or mouse to see it from every side.", drag: "Drag to spin it", cRosa: "Pink concha", cVain: "Vanilla concha", cMol: "Molcajete",
+    storyH: "A little treat that makes you smile", storyP: "Every keychain is sculpted by hand, with patience and love, so you can carry a little piece of Mexico wherever you go.", storyAlt: "Person smiling while holding a pink concha keychain",
+    howH: "How to order", s1h: "Pick your keychains", s1p: "Add them from the catalog.", s2h: "Send your order", s2p: "One button sends us your order on WhatsApp, already written.", s3h: "Pay and receive", s3p: "We arrange payment and delivery with you.",
+    orderH: "Your order", nameL: "Your name", namePh: "E.g. Camila", delivL: "Delivery", deliv0: "In-person pickup", deliv1: "Home delivery (extra cost)",
+    sendB: "Send order on WhatsApp", copyB: "Copy order",
+    faqH: "Questions",
+    q1: "What are they made of?", a1: "Polymer clay sculpted by hand, with a glossy varnish and a metal key ring.",
+    q2: "How long do they take?", a2: "Keychains from the catalog are delivered in 1 to 3 days.",
+    q3: "How do I pay?", a3: "With Zelle. When we confirm your order on WhatsApp, we send you the details.",
+    q4: "Do you ship?", a4: "Yes. The cost depends on your city and is added to the total. Ask us when you place your order.",
+    q5: "Do you take orders for events?", a5: "Yes, we make favors for parties, weddings, quinceañeras, baby showers and companies. Message us with the quantity and the date.",
+    foot: "Handmade artisan keychains", floatB: "Your order",
+    ribbon: "3+1 deal!", add: "Add", video: "Watch video", keychain: "Keychain", added: "Added: ", empty: "Your order is empty. Add keychains from the catalog.",
+    sub: "Subtotal", disc: "Free keychains", tot: "Total", more: k => k <= 0 ? "Add one more and it's free!" : `Add ${k} more and get one free.`,
+    first: "Add a keychain first", copied: "Order copied", noCopy: "Couldn't copy. Use the WhatsApp button.",
+    msgHi: "Hi! I'd like to place this order:", msgDeliv: "Delivery", msgName: "My name", minus: "Remove one", plus: "Add one", other: "Español"
+  }
+};
+
+let lang = "es";
+try {
+  const q = new URLSearchParams(location.search).get("lang");
+  const saved = localStorage.getItem("ma-lang");
+  if (q === "en" || q === "es") lang = q; else if (saved === "en" || saved === "es") lang = saved;
+} catch (_) {}
+const t = k => T[lang][k];
+
+/* Dibujos de respaldo mientras no estén las fotos */
+const ring = `<circle cx="100" cy="46" r="26" fill="none" stroke="#B9B4BC" stroke-width="7"/><path d="M92 70 v38 M108 70 v38" stroke="#B9B4BC" stroke-width="4" fill="none"/>`;
+function concha(top, base) {
+  let s = "";
+  for (let i = 0; i < 5; i++) s += `<path d="M${62 + i * 18} ${126 + Math.abs(2 - i) * 6} q-14 46 6 92" stroke="rgba(0,0,0,.14)" stroke-width="5" fill="none"/>`;
+  return `<circle cx="100" cy="175" r="66" fill="${base}"/><circle cx="104" cy="178" r="56" fill="${top}"/>${s}`;
+}
+const DIBUJOS = {
+  "concha-rosa": concha("#D4357D", "#F3DFC4"),
+  "concha-vainilla": concha("#E8DE6A", "#D98A4E"),
+  "molcajete": `<path d="M48 150 q52 18 104 0 q-4 70 -52 72 q-48 -2 -52 -72Z" fill="#A6A3A8"/><ellipse cx="100" cy="150" rx="52" ry="14" fill="#7E7B81"/><path d="M96 152 l22 -46 q10 -4 12 6 l-18 42Z" fill="#B3B0B5"/><circle cx="70" cy="222" r="11" fill="#A6A3A8"/><circle cx="128" cy="222" r="11" fill="#A6A3A8"/>`
+};
+const money = n => CONFIG.moneda + (Math.round(n * 100) / 100).toLocaleString("es-MX");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const prod = id => PRODUCTOS.find(x => x.id === id);
+
+function foto(el, id, alt, src) {
+  const dibujo = `<svg viewBox="0 0 200 250" role="img" aria-label="${esc(alt)}"${src ? " hidden" : ""}><rect width="200" height="250" fill="#F3E9E0"/>${ring}${DIBUJOS[id] || ""}</svg>`;
+  el.innerHTML = (src ? `<img src="${src}" alt="${esc(alt)}">` : "") + dibujo;
+  const img = el.querySelector("img");
+  if (img) img.addEventListener("error", () => { img.hidden = true; el.querySelector("svg").hidden = false; });
+}
+
+/* Catálogo */
+const grid = document.getElementById("grid");
+function renderGrid() {
+  grid.innerHTML = PRODUCTOS.map(p => `
+    <article class="item">
+      <span class="ribbon">${t("ribbon")}</span>
+      <div class="ph" data-foto="${p.id}"></div>
+      <div class="info">
+        <h3>${esc(p.nombre[lang])}</h3>
+        <p class="desc">${esc(p.desc[lang])}</p>
+        <div class="row"><span class="price">${money(p.precio)}</span><button class="add" type="button" data-id="${p.id}">${t("add")}</button></div>
+      </div>
+    </article>`).join("");
+  document.querySelectorAll("[data-foto]").forEach(el => {
+    const p = prod(el.dataset.foto);
+    foto(el, el.dataset.foto, t("keychain") + " " + (p ? p.nombre[lang] : ""), p ? p.foto : "");
+    if (p && p.video && el.closest(".item")) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "play";
+      b.setAttribute("aria-label", t("video") + ": " + p.nombre[lang]);
+      b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>${t("video")}`;
+      b.addEventListener("click", () => {
+        el.innerHTML = `<video src="${p.video}" poster="${p.foto}" controls autoplay playsinline loop></video>`;
+      });
+      el.appendChild(b);
+    }
+  });
+}
+
+/* Pedido */
+let cart = [];
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".add"); if (!b) return;
+  const p = prod(b.dataset.id);
+  const f = cart.find(c => c.key === p.id);
+  if (f) f.qty++; else cart.push({ key: p.id, precio: p.precio, qty: 1 });
+  render(); toast(t("added") + p.nombre[lang]);
+});
+const nameOf = c => { const p = prod(c.key); return p ? p.nombre[lang] : c.key; };
+
+function totals() {
+  const n = cart.reduce((a, c) => a + c.qty, 0);
+  const sub = cart.reduce((a, c) => a + c.qty * c.precio, 0);
+  const free = Math.floor(n / N) * CONFIG.gratis;
+  const prices = cart.flatMap(c => Array(c.qty).fill(c.precio)).sort((a, b) => a - b);
+  const d = prices.slice(0, free).reduce((a, p) => a + p, 0);
+  return { n, sub, d, free, tot: sub - d };
+}
+function message() {
+  const r = totals(), name = document.getElementById("cName").value.trim();
+  const sel = document.getElementById("cDeliv");
+  let m = t("msgHi") + "\n";
+  cart.forEach(c => { m += `- ${c.qty} x ${nameOf(c)}: ${money(c.qty * c.precio)}\n`; });
+  if (r.d) m += `${t("disc")} (${r.free}): -${money(r.d)}\n`;
+  m += `${t("tot")}: ${money(r.tot)}\n${t("msgDeliv")}: ${sel.options[sel.selectedIndex].text}`;
+  if (name) m += `\n${t("msgName")}: ${name}`;
+  return m;
+}
+function render() {
+  const r = totals();
+  document.getElementById("lines").innerHTML = cart.length ? cart.map((c, i) => `
+    <li class="line">
+      <span class="nm">${esc(nameOf(c))}</span>
+      <span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="${t("minus")}">−</button><span>${c.qty}</span><button type="button" data-i="${i}" data-d="1" aria-label="${t("plus")}">+</button></span>
+      <span class="sub">${money(c.qty * c.precio)}</span>
+    </li>`).join("") : `<li class="empty">${t("empty")}</li>`;
+  const faltan = CONFIG.compra - (r.n % N);
+  document.getElementById("totals").innerHTML = cart.length ? `
+    <div><span>${t("sub")}</span><span>${money(r.sub)}</span></div>
+    ${r.d ? `<div class="disc"><span>${t("disc")} (${r.free})</span><span>−${money(r.d)}</span></div>` : ""}
+    <div class="tot"><span>${t("tot")}</span><span>${money(r.tot)}</span></div>
+    <p class="hint">${t("more")(faltan)}</p>` : "";
+  document.getElementById("floatBtn").hidden = r.n === 0;
+  document.getElementById("floatCount").textContent = r.n;
+  updateSend();
+}
+function updateSend() {
+  const a = document.getElementById("send");
+  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message())}`;
+  a.style.opacity = cart.length ? 1 : .5;
+}
+document.getElementById("lines").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const c = cart[+b.dataset.i]; c.qty += +b.dataset.d;
+  if (c.qty <= 0) cart.splice(+b.dataset.i, 1);
+  render();
+});
+document.getElementById("send").addEventListener("click", e => { if (!cart.length) { e.preventDefault(); toast(t("first")); } });
+document.getElementById("cName").addEventListener("input", updateSend);
+document.getElementById("cDeliv").addEventListener("change", updateSend);
+document.getElementById("copy").addEventListener("click", () => {
+  if (!cart.length) return toast(t("first"));
+  try {
+    navigator.clipboard.writeText(message()).then(() => toast(t("copied")), () => toast(t("noCopy")));
+  } catch (_) { toast(t("noCopy")); }
+});
+function contact() {
+  document.getElementById("contact").textContent = (CONFIG.whatsapp ? `WhatsApp: +${CONFIG.whatsapp} · ` : "") + `Instagram: ${CONFIG.instagram}`;
+  document.getElementById("ig").textContent = CONFIG.instagram;
+}
+contact();
+/* WhatsApp e Instagram vienen de Ajustes en el panel */
+fetch("/api/store").then(r => r.ok ? r.json() : null).then(d => {
+  const st = d && d.settings; if (!st) return;
+  if (st.whatsapp) CONFIG.whatsapp = String(st.whatsapp).replace(/\D/g, "");
+  if (st.instagram) CONFIG.instagram = st.instagram.startsWith("@") ? st.instagram : "@" + st.instagram;
+  contact(); updateSend();
+}).catch(() => {});
+
+let tt;
+function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => el.hidden = true, 1800); }
+
+/* Idioma */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = t(el.dataset.t); });
+  document.getElementById("cName").placeholder = t("namePh");
+  document.getElementById("storyImg").alt = t("storyAlt");
+  const items = t("promo")().map(s => `<span>${s}</span>`).join("<span aria-hidden=\"true\">✦</span>") + "<span aria-hidden=\"true\">✦</span>";
+  document.getElementById("track").innerHTML = items + `<span class="dup" aria-hidden="true" style="display:contents">${items}</span>`;
+  const btn = document.getElementById("lang");
+  btn.textContent = lang === "es" ? "EN" : "ES";
+  btn.setAttribute("aria-label", t("other"));
+  renderGrid();
+  foto(document.querySelector(".hero-pic .ph"), "concha-rosa", t("keychain") + " " + prod("concha-rosa").nombre[lang], prod("concha-rosa").foto);
+  render();
+}
+document.getElementById("lang").addEventListener("click", () => {
+  lang = lang === "es" ? "en" : "es";
+  try { localStorage.setItem("ma-lang", lang); } catch (_) {}
+  applyLang();
+});
+
+/* Luces navideñas */
+const LC = ["#E63946", "#F2C230", "#2A9D8F", "#FF7A3D", "#3A86FF"];
+document.getElementById("luces").innerHTML = Array.from({ length: 26 }, (_, i) => `<i style="--c:${LC[i % 5]};--y:${[0, 5, 8, 5][i % 4]}px;--dl:${(i % 3) * -0.55}s"></i>`).join("");
+
+/* Cuenta regresiva a Navidad (solo en diciembre) */
+function tick() {
+  const box = document.getElementById("cd"), now = new Date(), y = now.getFullYear();
+  if (now.getMonth() !== 11 || now.getDate() > 25) { box.hidden = true; return; }
+  box.hidden = false;
+  if (now.getDate() === 25) { box.innerHTML = `<span class="cdl" style="margin:0">${t("xmas")}</span>`; return; }
+  const s = Math.max(0, Math.floor((new Date(y, 11, 25) - now) / 1000));
+  const parts = [[Math.floor(s / 86400), t("cdD")], [Math.floor(s / 3600) % 24, t("cdH")], [Math.floor(s / 60) % 60, t("cdM")], [s % 60, t("cdS")]];
+  box.innerHTML = `<span class="cdl">${t("cdL")}</span><div class="cdr">${parts.map(([v, l]) => `<div><b>${String(v).padStart(2, "0")}</b><small>${l}</small></div>`).join("")}</div>`;
+}
+const _apply = applyLang;
+applyLang = function () { _apply(); tick(); };
+setInterval(tick, 1000);
+applyLang();
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}
+</script>
 <script src="/music.js" defer></script>
 </body>
 </html>
+

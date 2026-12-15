@@ -89,10 +89,9 @@
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, first, true));
 
   // Si el cliente activa el sonido de un video, la música se calla para no encimarse.
-  document.addEventListener('click', e => {
-    if (!e.target.closest('[data-pvs]')) return;
-    setTimeout(() => { const v = document.querySelector('#pvIn video'); if (v && !v.muted && playing) stop(); }, 0);
-  });
+  const quiet = e => { const v = e.target; if (v && v.tagName === 'VIDEO' && !v.muted && !v.paused && playing) stop(); };
+  document.addEventListener('play', quiet, true);
+  document.addEventListener('volumechange', quiet, true);
   // Al salir de la página o bloquear el celular, se pausa.
   document.addEventListener('visibilitychange', () => {
     if (!ctx) return;
