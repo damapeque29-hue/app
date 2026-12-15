@@ -143,6 +143,13 @@ async function main() {
     const s = await store.getSettings();
     return { ...s, whatsapp: s.whatsapp || DEFAULT_SETTINGS.whatsapp, currency: CURRENCY };
   };
+  // El WhatsApp de la tienda es de Estados Unidos: si quedó guardado con el código de México (52 + 10 dígitos),
+  // se cambia una sola vez a 1 + los mismos 10 dígitos. Después se respeta lo que se ponga en Ajustes.
+  await store.runOnce('whatsapp-codigo-1', async () => {
+    const s = await store.getSettings();
+    const d = String(s.whatsapp || '').replace(/\D/g, '');
+    if (d.length === 12 && d.startsWith('52')) await store.saveSettings({ ...s, whatsapp: '1' + d.slice(2) });
+  });
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
