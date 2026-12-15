@@ -462,7 +462,7 @@ const T = {
     q5: "¿Hacen pedidos para eventos?", a5: "Sí, hacemos recuerdos para fiestas, bodas, XV años, baby showers y empresas. Escríbenos con la cantidad y la fecha.",
     foot: "Llaveros artesanales hechos a mano", floatB: "Tu pedido",
     ribbon: "¡Oferta 3+1!", add: "Agregar", video: "Ver video", keychain: "Llavero", added: "Agregado: ", empty: "Tu pedido está vacío. Agrega llaveros desde el catálogo.",
-    sub: "Subtotal", disc: "Llaveros gratis", tot: "Total", more: k => k <= 0 ? "¡Agrega uno más y te sale gratis!" : `Agrega ${k} más y te llevas uno gratis.`,
+    sub: "Subtotal", disc: "Llaveros gratis", tot: "Total", more: (k, f) => (f ? `¡Ya tienes ${f} gratis! ` : "") + (k <= 0 ? "¡Agrega uno más y te sale gratis!" : `Agrega ${k} más y te llevas ${f ? "otro" : "uno"} gratis.`),
     first: "Primero agrega un llavero", copied: "Pedido copiado", noCopy: "No se pudo copiar. Usa el botón de WhatsApp.",
     msgHi: "¡Hola! Quiero hacer este pedido:", msgDeliv: "Entrega", msgName: "Mi nombre", minus: "Quitar uno", plus: "Agregar uno", other: "English"
   },
@@ -489,7 +489,7 @@ const T = {
     q5: "Do you take orders for events?", a5: "Yes, we make favors for parties, weddings, quinceañeras, baby showers and companies. Message us with the quantity and the date.",
     foot: "Handmade artisan keychains", floatB: "Your order",
     ribbon: "3+1 deal!", add: "Add", video: "Watch video", keychain: "Keychain", added: "Added: ", empty: "Your order is empty. Add keychains from the catalog.",
-    sub: "Subtotal", disc: "Free keychains", tot: "Total", more: k => k <= 0 ? "Add one more and it's free!" : `Add ${k} more and get one free.`,
+    sub: "Subtotal", disc: "Free keychains", tot: "Total", more: (k, f) => (f ? `You already have ${f} free! ` : "") + (k <= 0 ? "Add one more and it's free!" : `Add ${k} more and get ${f ? "another" : "one"} free.`),
     first: "Add a keychain first", copied: "Order copied", noCopy: "Couldn't copy. Use the WhatsApp button.",
     msgHi: "Hi! I'd like to place this order:", msgDeliv: "Delivery", msgName: "My name", minus: "Remove one", plus: "Add one", other: "Español"
   }
@@ -556,7 +556,11 @@ function renderGrid() {
 }
 
 /* Pedido */
-let cart = [];
+let cart = [], enPedido = false;
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(([e]) => { enPedido = e.isIntersecting; document.getElementById("floatBtn").hidden = enPedido || !cart.length; }, { threshold: 0.15 });
+  io.observe(document.getElementById("pedido"));
+}
 grid.addEventListener("click", e => {
   const b = e.target.closest(".add"); if (!b) return;
   const p = prod(b.dataset.id);
@@ -597,8 +601,8 @@ function render() {
     <div><span>${t("sub")}</span><span>${money(r.sub)}</span></div>
     ${r.d ? `<div class="disc"><span>${t("disc")} (${r.free})</span><span>−${money(r.d)}</span></div>` : ""}
     <div class="tot"><span>${t("tot")}</span><span>${money(r.tot)}</span></div>
-    <p class="hint">${t("more")(faltan)}</p>` : "";
-  document.getElementById("floatBtn").hidden = r.n === 0;
+    <p class="hint">${t("more")(faltan, r.free)}</p>` : "";
+  document.getElementById("floatBtn").hidden = r.n === 0 || enPedido;
   document.getElementById("floatCount").textContent = r.n;
   updateSend();
 }
